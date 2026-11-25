@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   Cormorant_Garamond,
+  Fraunces,
   Geist_Mono,
   Inter,
   JetBrains_Mono,
@@ -21,6 +22,12 @@ const calligraphy = Cormorant_Garamond({
   subsets: ["latin"],
   style: ["italic"],
   weight: ["400", "500", "600"],
+});
+
+const display = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -75,7 +82,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${calligraphy.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${display.variable} ${calligraphy.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col">

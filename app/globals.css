@@ -52,6 +52,7 @@
   --color-admin-wash: #f3ede3;
   --color-admin-alert: #b3261e;
   --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
   --font-space: var(--font-space-grotesk);
   --font-jet: var(--font-jetbrains-mono);
