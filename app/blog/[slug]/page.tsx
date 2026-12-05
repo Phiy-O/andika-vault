@@ -32,7 +32,7 @@ export async function generateMetadata({
     : await blogPostService.getVisibleBySlug(slug);
   if (!post) return { title: "Blog | Andika" };
   const siteUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
-  const image = post.thumbnail || `${siteUrl}/images/andika-profile.png`;
+  const image = post.thumbnail || `${siteUrl}/images/thumbnails/blog-default.webp`;
   return {
     title: `${post.title} | Andika`,
     description: post.excerpt,
