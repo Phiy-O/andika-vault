@@ -1,16 +1,50 @@
 "use client";
 
-import { X, ExternalLink, Calendar, Award } from "lucide-react";
-import Image from "next/image";
+import {
+  BadgeCheck,
+  Calendar,
+  ExternalLink,
+  Flag,
+  GitBranch,
+  Trophy,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Certificate } from "@prisma/client";
+import {
+  DEFAULT_ACHIEVEMENT_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "long",
   day: "2-digit",
   year: "numeric",
 });
+
+const categoryMeta = {
+  CERTIFICATION: {
+    label: "Certification",
+    Icon: BadgeCheck,
+    className: "border-[#006c49] bg-[#e6f4ee] text-[#006c49]",
+  },
+  AWARD: {
+    label: "Award",
+    Icon: Trophy,
+    className: "border-[#a9362e] bg-[#fdeceb] text-[#a9362e]",
+  },
+  COMPETITION: {
+    label: "Competition",
+    Icon: Flag,
+    className: "border-[#8b5e00] bg-[#fbf3df] text-[#8b5e00]",
+  },
+  COMMUNITY_OPENSOURCE: {
+    label: "Community & Open Source",
+    Icon: GitBranch,
+    className: "border-[#1b5e9e] bg-[#e8f0fb] text-[#1b5e9e]",
+  },
+} as const;
 
 type CertificateModalProps = {
   cert: Certificate;
@@ -19,6 +53,10 @@ type CertificateModalProps = {
 
 export function CertificateModal({ cert, onClose }: CertificateModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const image = resolveThumbnail(cert.image, DEFAULT_ACHIEVEMENT_THUMBNAIL);
+  const category = categoryMeta[cert.category];
+  const CategoryIcon = category.Icon;
+  const hasCredential = Boolean(cert.credentialUrl && cert.credentialUrl !== "#");
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -39,37 +77,34 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
       ref={dialogRef}
       onClose={onClose}
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-50 m-auto w-full max-w-[640px] bg-transparent backdrop:bg-black/60 open:flex open:items-center open:justify-center p-4 border-0"
+      aria-label={`Achievement: ${cert.title}`}
+      className="fixed inset-0 z-50 m-auto w-full max-w-[640px] border-0 bg-transparent p-4 backdrop:bg-black/60 open:flex open:items-center open:justify-center"
     >
-      <div className="w-full max-h-[90vh] overflow-y-auto border-2 border-foreground bg-surface shadow-[4px_4px_0_var(--foreground)]">
-        {/* Close button */}
-        <div className="flex justify-end p-4">
+      <div className="relative max-h-[90vh] w-full overflow-y-auto border-2 border-foreground bg-surface shadow-[4px_4px_0_var(--foreground)]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden border-b-2 border-foreground bg-[#faf6ee]">
+          <img
+            src={image}
+            alt={cert.title}
+            className="absolute inset-0 size-full object-cover"
+          />
           <button
             onClick={onClose}
-            className="border-2 border-foreground bg-surface p-2 font-bold shadow-[3px_3px_0_var(--foreground)] transition-transform hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_var(--foreground)] cursor-pointer"
+            className="absolute right-3 top-3 border-2 border-foreground bg-surface p-2 font-bold shadow-[3px_3px_0_var(--foreground)] transition-transform hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_var(--foreground)]"
             aria-label="Close modal"
           >
             <X size={16} />
           </button>
         </div>
 
-        {/* Image */}
-        {cert.image && (
-          <div className="relative h-[240px] max-md:h-[180px] mx-4 border-2 border-foreground bg-background overflow-hidden">
-            <img
-              src={cert.image}
-              alt={cert.title}
-              className="absolute inset-0 w-full h-full object-contain p-3"
-            />
-          </div>
-        )}
-
-        {/* Content */}
-        <div className="px-6 pb-6 pt-4 space-y-5">
-          {/* Issuer + Date */}
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="space-y-5 px-6 pb-6 pt-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 border-2 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide ${category.className}`}
+            >
+              <CategoryIcon size={12} aria-hidden="true" />
+              {category.label}
+            </span>
             <span className="inline-flex items-center gap-2 border-2 border-foreground bg-foreground px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-background">
-              <Award size={12} aria-hidden="true" />
               {cert.issuer}
             </span>
             <span className="inline-flex items-center gap-2 border-2 border-foreground bg-surface px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wide">
@@ -78,22 +113,48 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
             </span>
           </div>
 
-          {/* Title */}
-          <h3 className="text-[clamp(28px,4vw,36px)] font-bold tracking-[-.04em] leading-[1.1]">
+          <h3
+            className="font-serif"
+            style={{
+              fontSize: "clamp(26px, 4vw, 34px)",
+              lineHeight: 1.15,
+              letterSpacing: "-0.6px",
+              marginBottom: 0,
+              fontWeight: 700,
+            }}
+          >
             {cert.title}
           </h3>
 
-          {/* Description */}
-          <p className="text-foreground text-base leading-[1.7] border-l-4 border-foreground pl-4 bg-surface/60 py-2">
+          <p className="border-l-4 border-foreground bg-surface/60 py-2 pl-4 text-base leading-[1.7] text-foreground">
             {cert.description}
           </p>
 
-          {/* Credential link */}
-          {cert.credentialUrl && cert.credentialUrl !== "#" && (
+          <dl className="grid gap-3 border-t-2 border-foreground pt-4 font-mono text-[10px] uppercase tracking-wide sm:grid-cols-3">
+            <div>
+              <dt className="text-muted">Category</dt>
+              <dd className="mt-1 font-bold text-foreground">{category.label}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Issued</dt>
+              <dd className="mt-1 font-bold text-foreground">
+                {dateFormatter.format(new Date(cert.issueDate))}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted">Credential</dt>
+              <dd className="mt-1 font-bold text-foreground">
+                {hasCredential ? "Linked" : "Not linked"}
+              </dd>
+            </div>
+          </dl>
+
+          {hasCredential && (
             <Link
-              href={cert.credentialUrl}
+              href={cert.credentialUrl ?? "#"}
               target="_blank"
-              className="inline-flex items-center gap-2 border-2 border-foreground bg-foreground px-5 py-3 font-bold shadow-[4px_4px_0_var(--line)] transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_var(--line)] w-fit"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 border-2 border-foreground bg-foreground px-5 py-3 font-bold shadow-[4px_4px_0_var(--line)] transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_var(--line)]"
             >
               <ExternalLink size={16} />
               View credential

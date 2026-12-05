@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { Certificate } from "@prisma/client";
+import type { AchievementCategory, Certificate } from "@prisma/client";
 import { useToast } from "@/components/ui/Toast";
 import { ImageUploader } from "./ImageUploader";
 import { EditorShell } from "@/components/admin/editor/EditorShell";
@@ -36,6 +36,7 @@ export function CertificateForm({ certificate }: Props) {
 
   const [title, setTitle] = useState(certificate?.title ?? "");
   const [issuer, setIssuer] = useState(certificate?.issuer ?? "");
+  const [category, setCategory] = useState<AchievementCategory>(certificate?.category ?? "CERTIFICATION");
   const [issueDate, setIssueDate] = useState(
     certificate
       ? new Date(certificate.issueDate).toISOString().slice(0, 10)
@@ -61,6 +62,7 @@ export function CertificateForm({ certificate }: Props) {
     const body = {
       title,
       issuer,
+      category,
       issueDate: new Date(issueDate).toISOString(),
       credentialUrl: credentialUrl || null,
       image: image || null,
@@ -103,6 +105,7 @@ export function CertificateForm({ certificate }: Props) {
   const dirty = useEditorDirty({
     title,
     issuer,
+    category,
     issueDate,
     credentialUrl,
     image,
@@ -251,6 +254,14 @@ export function CertificateForm({ certificate }: Props) {
               className={editorInputClass}
               required
             />
+          </EditorField>
+          <EditorField id="cert-category" label="Category" required>
+            <select id="cert-category" value={category} onChange={(e) => setCategory(e.target.value as AchievementCategory)} className={editorInputClass}>
+              <option value="CERTIFICATION">Certification</option>
+              <option value="AWARD">Awards</option>
+              <option value="COMPETITION">Competitions</option>
+              <option value="COMMUNITY_OPENSOURCE">Community &amp; Open Source</option>
+            </select>
           </EditorField>
         </div>
         <EditorField

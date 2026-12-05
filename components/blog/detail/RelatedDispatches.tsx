@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { optimizeCloudinaryUrl } from "@/src/lib/cloudinary-url";
+import { resolveThumbnail } from "@/src/lib/default-thumbnails";
 import type { BlogPostListItem } from "@/src/types";
 import {
   DEFAULT_BLOG_THUMBNAIL,
@@ -24,7 +25,7 @@ function RelatedCard({ post }: { post: BlogPostListItem }) {
         <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[#1b1b1b] bg-[#faf6ee]">
           <Image
             src={optimizeCloudinaryUrl(
-              post.thumbnail || DEFAULT_BLOG_THUMBNAIL,
+              resolveThumbnail(post.thumbnail, DEFAULT_BLOG_THUMBNAIL),
               900
             )}
             alt={`${post.title} cover`}
@@ -49,7 +50,7 @@ function RelatedCard({ post }: { post: BlogPostListItem }) {
           <p className="font-mono text-[10px] uppercase tracking-[.08em] text-[#7b625f]">
             {formatArticleDate(post.publishedAt)}
             <span aria-hidden="true" className="mx-1.5">
-              •
+              â€¢
             </span>
             {formatReadTime(post.readTime)}
           </p>

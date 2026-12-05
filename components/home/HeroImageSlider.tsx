@@ -35,8 +35,8 @@ export function HeroImageSlider() {
   }, []);
 
   return (
-    <div className="border-2 border-[#1d1d1b] bg-[#fffdf7] p-3 shadow-[4px_4px_0_#1d1d1b]">
-      <div className="relative aspect-[4/3] overflow-hidden border-2 border-[#1d1d1b] bg-[#faf6ee]">
+    <div className="border-2 border-[#1b1b1b] bg-[#fffdf7] p-3 shadow-[4px_4px_0_#1b1b1b]">
+      <div className="relative aspect-[4/3] overflow-hidden border-2 border-[#1b1b1b] bg-[#faf6ee]">
         {IMAGES.map((image, index) => (
           <Image
             key={image.src}
@@ -46,9 +46,8 @@ export function HeroImageSlider() {
             priority={index === 0}
             sizes="(max-width: 1024px) 90vw, 520px"
             aria-hidden={active !== index}
-            className={`object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
-              active === index ? "opacity-100" : "opacity-0"
-            }`}
+            data-active={active === index}
+            className="hero-slide object-cover object-center"
           />
         ))}
 
@@ -60,11 +59,11 @@ export function HeroImageSlider() {
               aria-label={`Show photo ${index + 1}: ${image.alt}`}
               aria-current={active === index}
               onClick={() => setActive(index)}
-              className="flex h-6 w-6 items-center justify-center focus-visible:ring-2 focus-visible:ring-[#1d1d1b] focus-visible:ring-offset-1"
+              className="flex h-6 w-6 items-center justify-center focus-visible:ring-2 focus-visible:ring-[#1b1b1b] focus-visible:ring-offset-1"
             >
               <span
-                className={`h-2 w-2 border border-[#1d1d1b] ${
-                  active === index ? "bg-[#f46d66]" : "bg-[#fffdf7]"
+                className={`h-2 w-2 border border-[#1b1b1b] ${
+                  active === index ? "bg-[#f16b5e]" : "bg-[#fffdf7]"
                 }`}
               />
             </button>
@@ -72,9 +71,9 @@ export function HeroImageSlider() {
         </div>
       </div>
 
-      <div className={`${mono} flex justify-between px-1 pt-2 text-[#595652]`}>
+      <div className={`${mono} flex justify-between px-1 pt-2 text-[#58413f]`}>
         <span>{`FIG. 0${active + 1} // DEV WORKSPACE SPEC`}</span>
-        <span className="bg-[#1d1d1b] px-1 text-[#faf6ee]">SPEC · 2026</span>
+        <span className="bg-[#1b1b1b] px-1 text-[#faf6ee]">SPEC · 2026</span>
       </div>
     </div>
   );

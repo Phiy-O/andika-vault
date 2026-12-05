@@ -102,10 +102,18 @@ model Skill {
   updatedAt DateTime @updatedAt
 }
 
+enum AchievementCategory {
+  CERTIFICATION
+  AWARD
+  COMPETITION
+  COMMUNITY_OPENSOURCE
+}
+
 model Certificate {
-  id             String   @id @default(cuid())
+  id             String              @id @default(cuid())
   title          String
   issuer         String
+  category       AchievementCategory @default(CERTIFICATION)
   issueDate      DateTime
   credentialUrl  String?
   image          String?

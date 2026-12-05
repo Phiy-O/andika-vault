@@ -42,11 +42,11 @@ export function AboutSkills({ skills }: { skills: Skill[] }) {
       <div className="grid gap-[34px_42px] grid-cols-[repeat(7,minmax(72px,1fr))] max-md:gap-[28px_20px] max-md:grid-cols-3">
         {filteredSkills.map((skill) => (
           <div
-            className="flex flex-col items-center text-muted text-xs font-semibold gap-3 tracking-[-.01em] min-w-0 text-center transition-all duration-200 hover:text-foreground hover:-translate-y-1 group"
+            className="flex flex-col items-center text-muted text-xs font-semibold gap-3 tracking-[-.01em] min-w-0 text-center"
             key={skill.id}
           >
             <Image
-              className="block drop-shadow-[0_12px_24px_rgba(0,0,0,.28)] h-[46px] object-contain transition-all duration-200 w-[46px] max-md:h-[42px] max-md:w-[42px] group-hover:drop-shadow-[0_16px_28px_rgba(169,139,255,.24)] group-hover:scale-[1.06]"
+              className="block drop-shadow-[0_12px_24px_rgba(0,0,0,.28)] h-[46px] object-contain w-[46px] max-md:h-[42px] max-md:w-[42px]"
               src={skill.iconSrc}
               alt=""
               width={48}

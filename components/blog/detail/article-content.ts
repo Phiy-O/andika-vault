@@ -5,7 +5,7 @@ export type CategoryTheme = {
   dot: string;
 };
 
-export const DEFAULT_BLOG_THUMBNAIL = "/images/thumbnails/blog-default.png";
+export { DEFAULT_BLOG_THUMBNAIL } from "@/src/lib/default-thumbnails";
 
 export function getCategoryTheme(category: string): CategoryTheme {
   const value = category.toLowerCase();

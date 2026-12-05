@@ -767,3 +767,10 @@ A task is considered complete when:
 - Accessibility and interaction states are addressed.
 - Relevant TypeScript, lint, and build checks are verified.
 - Any remaining limitations are clearly reported.
+
+---
+
+## 14. Writing Style Preference
+
+- Never use the long dash character U+2014 in any response, explanation, summary, code comment, or other text you write.
+- Use commas, periods, colons, semicolons, or parentheses instead.

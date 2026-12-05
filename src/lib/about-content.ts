@@ -2,8 +2,20 @@ import { z } from "zod";
 import type { SiteSettings } from "./validations/site-settings";
 
 export const aboutJourneySchema = z.array(z.object({ title: z.string(), body: z.string() }));
-export const aboutPillarSchema = z.array(z.object({ title: z.string(), description: z.string(), tag: z.string() }));
-export const aboutTimelineSchema = z.array(z.object({ title: z.string(), description: z.string() }));
+export const aboutPillarSchema = z.array(z.object({
+  title: z.string(),
+  description: z.string(),
+  tag: z.string(),
+  icon: z.enum(["Code2", "BrainCircuit", "Compass"]).catch("Code2").optional().default("Code2"),
+  stack: z.array(z.string()).optional().default([]),
+}));
+export const aboutTimelineSchema = z.array(z.object({
+  title: z.string(),
+  description: z.string(),
+  year: z.string().optional().default(""),
+  category: z.string().optional().default(""),
+  deliverables: z.array(z.string()).optional().default([]),
+}));
 
 export type AboutContent = Pick<SiteSettings, "aboutName" | "aboutRole" | "aboutLocation" | "aboutFocus" | "aboutIntro" | "aboutDiscipline" | "aboutPhilosophy" | "aboutRuntime" | "aboutQuote"> & {
   journey: z.infer<typeof aboutJourneySchema>;

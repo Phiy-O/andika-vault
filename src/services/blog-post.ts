@@ -2,6 +2,7 @@ import { blogPostRepo } from "@/src/repositories";
 import { blogPostSchema, blogPostUpdateSchema } from "@/src/lib/validations";
 import type { BlogPostCreateInput, BlogPostUpdateInput } from "@/src/types";
 import slugify from "@/src/lib/slugify";
+import { buildBlogSearchText } from "@/src/lib/blog-search";
 
 export const blogPostService = {
   async getAll() {
@@ -10,6 +11,14 @@ export const blogPostService = {
 
   async getVisible() {
     return blogPostRepo.findVisible();
+  },
+
+  async getVisibleForArchive() {
+    const posts = await blogPostRepo.findVisibleForSearch();
+    return posts.map(({ body, ...post }) => ({
+      ...post,
+      searchText: buildBlogSearchText(body, post.bodyFormat),
+    }));
   },
 
   async countVisible() {

@@ -1,5 +1,9 @@
 import Image from "next/image";
-import { FolderKanban, Loader2, Star } from "lucide-react";
+import { Loader2, Star } from "lucide-react";
+import {
+  DEFAULT_PROJECT_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
 import type { ProjectListItem } from "@/src/types";
 import { formatCategory, getProjectStatus } from "./project-utils";
 
@@ -65,30 +69,23 @@ export function ProjectThumbnail({
     size === "row"
       ? "h-10 w-12 border-2 border-line shadow-[2px_2px_0_var(--foreground)]"
       : "aspect-[16/9] w-full border-b-2 border-line";
+  const thumbnail = resolveThumbnail(
+    project.thumbnail,
+    DEFAULT_PROJECT_THUMBNAIL,
+  );
 
   return (
     <div
       className={`relative shrink-0 overflow-hidden bg-admin-wash ${className}`}
     >
-      {project.thumbnail ? (
-        <Image
-          src={project.thumbnail}
-          alt=""
-          width={size === "row" ? 48 : 640}
-          height={size === "row" ? 40 : 360}
-          unoptimized
-          className="h-full w-full object-cover"
-        />
-      ) : (
-        <span className="grid h-full w-full place-items-center bg-surface">
-          <FolderKanban
-            size={size === "row" ? 18 : 30}
-            strokeWidth={1.5}
-            className="text-muted"
-            aria-hidden="true"
-          />
-        </span>
-      )}
+      <Image
+        src={thumbnail}
+        alt=""
+        width={size === "row" ? 48 : 640}
+        height={size === "row" ? 40 : 360}
+        unoptimized
+        className="h-full w-full object-cover"
+      />
     </div>
   );
 }

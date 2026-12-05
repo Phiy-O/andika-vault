@@ -3,13 +3,15 @@ import Link from "next/link";
 import { SectionEyebrow } from "../content/SectionEyebrow";
 import { Card } from "../content/Card";
 import { optimizeCloudinaryUrl } from "@/src/lib/cloudinary-url";
+import {
+  DEFAULT_BLOG_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
 import type { BlogPost } from "@prisma/client";
 
 type HomeBlogSectionProps = {
   posts: BlogPost[];
 };
-
-const DEFAULT_BLOG_THUMBNAIL = "/images/thumbnails/blog-default.png";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -60,7 +62,10 @@ export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
           <Card href={`/blog/${post.slug}`} className="min-h-[360px] max-md:min-h-0" key={post.id}>
             <div className="border-b border-foreground h-[240px] mb-6 bg-cover overflow-hidden relative max-md:h-auto">
               <img
-                src={optimizeCloudinaryUrl(post.thumbnail || DEFAULT_BLOG_THUMBNAIL, 800)}
+                src={optimizeCloudinaryUrl(
+                  resolveThumbnail(post.thumbnail, DEFAULT_BLOG_THUMBNAIL),
+                  800,
+                )}
                 alt=""
                 className="absolute inset-0 w-full h-full object-cover"
               />

@@ -56,14 +56,14 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`flex items-center justify-between mx-auto max-w-full py-3 px-[5.5vw] z-50 border-b-2 border-[#1d1d1b] bg-background sticky top-0 left-0 w-full transition-transform duration-300 ease-in-out ${
+        className={`flex items-center justify-between mx-auto max-w-full py-3 px-[5.5vw] z-50 border-b-2 border-[#1b1b1b] bg-background sticky top-0 left-0 w-full transition-transform duration-300 ease-in-out ${
           isHidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
         <Link className="inline-flex w-auto h-auto items-center gap-2.5 max-md:order-2" href="/" aria-label="Andika.dev home" onClick={closeMenu}>
           <Image src="/icons/portfolio-logo.svg" alt="" width={40} height={40} priority />
           <span className="whitespace-nowrap font-space text-[19px] font-bold leading-none tracking-[-.04em] text-foreground">
-            Andika.dev
+            Andikapyoo
           </span>
         </Link>
 
@@ -95,7 +95,7 @@ export function Navbar() {
         </Link>
       </header>
 
-      {/* Mobile sidebar ΓÇö outside header so navbar scroll effect doesn't affect it */}
+      {/* Mobile sidebar, outside header so navbar scroll effect doesn't affect it */}
       <nav
         ref={panelRef}
         role="dialog"

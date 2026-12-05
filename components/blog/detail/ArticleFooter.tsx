@@ -79,7 +79,7 @@ export function ArticleFooter({
 
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link href="/about" className={linkClass}>
-                ENGINEER PROFILE ↗
+                ENGINEER PROFILE â†—
               </Link>
               {githubUrl && (
                 <a
@@ -88,11 +88,11 @@ export function ArticleFooter({
                   rel="noreferrer"
                   className={linkClass}
                 >
-                  GITHUB REPOS ↗
+                  GITHUB REPOS â†—
                 </a>
               )}
               <Link href="/contact" className={linkClass}>
-                ENGAGE / CONTACT ↗
+                ENGAGE / CONTACT â†—
               </Link>
             </div>
           </div>

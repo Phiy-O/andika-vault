@@ -23,6 +23,14 @@ export const blogPostRepo = {
     });
   },
 
+  async findVisibleForSearch() {
+    return prisma.blogPost.findMany({
+      where: { isVisible: true },
+      orderBy: { sortOrder: "asc" },
+      select: { ...blogPostListSelect, body: true },
+    });
+  },
+
   async findBySlug(slug: string) {
     return prisma.blogPost.findUnique({ where: { slug } });
   },

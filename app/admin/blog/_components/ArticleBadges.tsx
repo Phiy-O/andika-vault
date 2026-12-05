@@ -1,6 +1,10 @@
 import { FileText } from "lucide-react";
 import type { BlogPostListItem } from "@/src/types";
 import { WorkspaceThumbnail } from "@/components/admin/workspace/WorkspaceThumbnail";
+import {
+  DEFAULT_BLOG_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
 import { isLongRead } from "./article-utils";
 
 export function ArticleThumbnail({
@@ -12,7 +16,7 @@ export function ArticleThumbnail({
 }) {
   return (
     <WorkspaceThumbnail
-      src={article.thumbnail}
+      src={resolveThumbnail(article.thumbnail, DEFAULT_BLOG_THUMBNAIL)}
       size={size}
       fallback={
         <FileText

@@ -7,13 +7,23 @@
 }
 
 :root {
-  --background: #f4efe6;
-  --foreground: #171512;
-  --muted: #665f57;
-  --line: #171512;
-  --purple: #e76f51;
-  --amber: #c85a3f;
-  --surface: #ebe2d5;
+  --public-background: #faf6ee;
+  --public-surface: #fffdf7;
+  --public-foreground: #1b1b1b;
+  --public-muted: #58413f;
+  --public-line: #e8e0d3;
+  --public-accent: #f16b5e;
+  --public-success: #006c49;
+  --background: var(--public-background);
+  --foreground: var(--public-foreground);
+  --muted: var(--public-muted);
+  --line: var(--public-foreground);
+  --purple: var(--public-accent);
+  --amber: #a9362e;
+  --surface: var(--public-surface);
+  --motion-fast: 150ms;
+  --motion-base: 320ms;
+  --motion-ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* The admin workspace uses the studio palette from the admin design
@@ -39,6 +49,11 @@
   backdrop-filter: blur(3px);
 }
 
+/* Public-facing pages share one editorial display face for every heading. */
+.public-view :is(h1,h2,h3,h4,h5,h6) {
+  font-family: var(--font-fraunces);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,6 +62,13 @@
   --color-purple: var(--purple);
   --color-amber: var(--amber);
   --color-surface: var(--surface);
+  --color-public-background: var(--public-background);
+  --color-public-surface: var(--public-surface);
+  --color-public-foreground: var(--public-foreground);
+  --color-public-muted: var(--public-muted);
+  --color-public-line: var(--public-line);
+  --color-public-accent: var(--public-accent);
+  --color-public-success: var(--public-success);
   --color-admin-mint: #6ee7b7;
   --color-admin-success: #006c49;
   --color-admin-wash: #f3ede3;
@@ -85,44 +107,46 @@ a {
   color: var(--foreground);
 }
 
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
+@layer base {
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
 
-h1,
-h2 {
-  font-weight: 500;
-  letter-spacing: -.065em;
-  line-height: .96;
-}
+  h1,
+  h2 {
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: .96;
+  }
 
-h1 {
-  font-size: clamp(46px, 5vw, 72px);
-  margin-bottom: 28px;
-}
+  h1 {
+    font-size: clamp(46px, 5vw, 72px);
+    margin-bottom: 28px;
+  }
 
-h2 {
-  font-size: clamp(32px, 4vw, 48px);
-  margin-bottom: 24px;
-}
+  h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 24px;
+  }
 
-h3 {
-  font-size: clamp(22px, 2.5vw, 32px);
-  margin-bottom: 20px;
-}
+  h3 {
+    font-size: clamp(22px, 2.5vw, 32px);
+    margin-bottom: 20px;
+  }
 
-h4 {
-  font-size: clamp(18px, 1.8vw, 24px);
-  margin-bottom: 16px;
-}
+  h4 {
+    font-size: clamp(18px, 1.8vw, 24px);
+    margin-bottom: 16px;
+  }
 
-h5,
-h6 {
-  font-size: clamp(16px, 1.5vw, 20px);
-  margin-bottom: 14px;
+  h5,
+  h6 {
+    font-size: clamp(16px, 1.5vw, 20px);
+    margin-bottom: 14px;
+  }
 }
 
 em {
@@ -134,7 +158,7 @@ em {
   text-decoration: underline;
 }
 
-/* Blog body (`.prose-content`) element styling — scoped so it doesn't leak
+/* Blog body (`.prose-content`) element styling â€” scoped so it doesn't leak
    to other pages that keep the global `em` design accent. */
 .prose-content em {
   font-family: inherit;
@@ -247,7 +271,7 @@ em {
   font-size: inherit;
 }
 
-/* Blog detail article body — numbered editorial sections, technical callouts,
+/* Blog detail article body â€” numbered editorial sections, technical callouts,
    terminal-style code blocks, and responsive data tables. */
 .article-prose {
   counter-reset: article-section;
@@ -684,6 +708,315 @@ em {
   animation: toast-in .18s ease-out;
 }
 
+/* Homepage motion system. One entrance, quiet ambient details, tactile
+   controls. All animations use transform / opacity / clip-path only. */
+.hero-entrance > * {
+  animation: hero-rise var(--motion-base) var(--motion-ease) both;
+}
+
+.hero-entrance > *:nth-child(2) { animation-delay: 80ms; }
+.hero-entrance > *:nth-child(3) { animation-delay: 160ms; }
+.hero-entrance > *:nth-child(4) { animation-delay: 240ms; }
+.hero-entrance > *:nth-child(5) { animation-delay: 320ms; }
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-headline-mark {
+  animation: hero-wipe 720ms var(--motion-ease) 180ms both;
+}
+
+@keyframes hero-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(6px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+.status-blink {
+  animation: status-blink 1.8s steps(1, end) infinite;
+}
+
+@keyframes status-blink {
+  50% { opacity: .25; }
+}
+
+.hero-slide {
+  transition: clip-path 700ms var(--motion-ease), opacity 700ms var(--motion-ease);
+}
+
+.hero-slide[data-active="false"] {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+}
+
+.hero-slide[data-active="true"] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+/* Shared interaction for the cream, mono-label secondary buttons used in
+   every homepage section. Resting shadows stay per-button; hover and press
+   share the same motion so the whole page behaves as one system. */
+.secondary-cta {
+  transition: transform 200ms var(--motion-ease), box-shadow 200ms var(--motion-ease), background-color 200ms var(--motion-ease);
+}
+
+.secondary-cta:hover {
+  background-color: #faf6ee;
+  box-shadow: 4px 4px 0 #1b1b1b;
+  transform: translateY(-2px);
+}
+
+.secondary-cta:active {
+  box-shadow: 1px 1px 0 #1b1b1b;
+  transform: translate(2px, 2px);
+}
+
+/* Writing and milestone rows behave like a game menu selection: the hovered
+   item lifts above its neighbours with a coral selection edge. */
+.home-list-row {
+  position: relative;
+  transition: background-color 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease), transform 220ms var(--motion-ease);
+}
+
+.home-list-row::before {
+  background: #f16b5e;
+  content: "";
+  inset: 0 auto 0 0;
+  position: absolute;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 220ms var(--motion-ease);
+  width: 3px;
+}
+
+.home-list-row svg {
+  transition: transform 220ms var(--motion-ease);
+}
+
+.home-list-row:hover,
+.home-list-row:focus-visible {
+  background-color: #faf6ee;
+  box-shadow: 3px 3px 0 #1b1b1b;
+  transform: translate(-2px, -3px);
+  z-index: 1;
+}
+
+.home-list-row:hover::before,
+.home-list-row:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.home-list-row:hover svg,
+.home-list-row:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+.home-list-row:active {
+  box-shadow: 1px 1px 0 #1b1b1b;
+  transform: translate(0, 0);
+}
+
+/* About page: staged entrance plus tactile cards, sharing the homepage
+   motion tokens so both pages feel like the same system. */
+.about-entrance > * {
+  animation: hero-rise var(--motion-base) var(--motion-ease) both;
+}
+
+.about-entrance > *:nth-child(2) { animation-delay: 80ms; }
+.about-entrance > *:nth-child(3) { animation-delay: 160ms; }
+.about-entrance > *:nth-child(4) { animation-delay: 240ms; }
+.about-entrance > *:nth-child(5) { animation-delay: 320ms; }
+.about-entrance > *:nth-child(6) { animation-delay: 400ms; }
+
+/* Fixed WhatsApp shortcut, public pages only. */
+.whatsapp-fab {
+  animation: whatsapp-in 420ms var(--motion-ease) 600ms both;
+  transition: transform 200ms var(--motion-ease), box-shadow 200ms var(--motion-ease);
+}
+
+.whatsapp-fab::before {
+  border: 2px solid #25d366;
+  content: "";
+  inset: -6px;
+  pointer-events: none;
+  position: absolute;
+  animation: whatsapp-pulse 2.8s ease-out infinite;
+}
+
+.whatsapp-fab:hover {
+  box-shadow: 6px 6px 0 #1b1b1b;
+  transform: translateY(-3px);
+}
+
+.whatsapp-fab:active {
+  box-shadow: 1px 1px 0 #1b1b1b;
+  transform: translate(2px, 2px);
+}
+
+.whatsapp-fab svg {
+  transition: transform 200ms var(--motion-ease);
+}
+
+.whatsapp-fab:hover svg,
+.whatsapp-fab:focus-visible svg {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.whatsapp-fab:active svg {
+  transform: scale(.94);
+}
+
+.whatsapp-fab__label {
+  background: #fffdf7;
+  border: 2px solid #1b1b1b;
+  box-shadow: 3px 3px 0 #1b1b1b;
+  color: #1b1b1b;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  opacity: 0;
+  padding: 7px 9px;
+  pointer-events: none;
+  position: absolute;
+  right: 100%;
+  text-transform: uppercase;
+  top: 50%;
+  transform: translate(8px, -50%);
+  transition: opacity 200ms var(--motion-ease), transform 200ms var(--motion-ease);
+  white-space: nowrap;
+}
+
+.whatsapp-fab:hover .whatsapp-fab__label,
+.whatsapp-fab:focus-visible .whatsapp-fab__label {
+  opacity: 1;
+  transform: translate(-6px, -50%);
+}
+
+@keyframes whatsapp-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0% { opacity: .6; transform: scale(.92); }
+  70%, 100% { opacity: 0; transform: scale(1.22); }
+}
+
+/* Contact page: balanced two-column dispatch layout. Entrance is a single
+   quiet rise. Only linked channel rows get tactile hover motion; static
+   panels and the network diagram stay still. */
+.contact-headline {
+  font-size: clamp(42px, 4.4vw, 66px);
+}
+
+.contact-archive-title {
+  font-size: clamp(30px, 3.6vw, 42px);
+}
+
+.contact-column {
+  min-width: 0;
+}
+
+.contact-entrance > * {
+  animation: hero-rise var(--motion-base) var(--motion-ease) both;
+}
+
+.contact-entrance > *:nth-child(2) { animation-delay: 90ms; }
+.contact-entrance > *:nth-child(3) { animation-delay: 180ms; }
+.contact-entrance > *:nth-child(4) { animation-delay: 270ms; }
+
+.contact-card {
+  transition: transform 220ms var(--motion-ease), box-shadow 220ms var(--motion-ease);
+}
+
+.contact-card:hover,
+.contact-card:focus-within {
+  box-shadow: 5px 5px 0 #1b1b1b;
+  transform: translate(-2px, -3px);
+}
+
+.contact-card:focus-visible {
+  outline: 3px solid #1b1b1b;
+  outline-offset: 3px;
+}
+
+.contact-card:active {
+  box-shadow: 1px 1px 0 #1b1b1b;
+  transform: translate(1px, 1px);
+}
+
+/* Form state motion: focus settles the field, sending pulses the submit key,
+   and success / error panels rise in once. Kept on transform / opacity /
+   box-shadow so the browser can composite each update. */
+.contact-field {
+  transition: background-color 150ms var(--motion-ease), box-shadow 150ms var(--motion-ease);
+}
+
+.contact-submit {
+  transition: transform 150ms var(--motion-ease), box-shadow 150ms var(--motion-ease), background-color 150ms var(--motion-ease);
+}
+
+.contact-submit:hover:not(:disabled) {
+  background-color: #f57e72;
+  box-shadow: 5px 5px 0 #1b1b1b;
+  transform: translate(-2px, -3px);
+}
+
+.contact-submit:active:not(:disabled) {
+  box-shadow: 1px 1px 0 #1b1b1b;
+  transform: translate(1px, 1px);
+}
+
+.contact-submit:disabled {
+  animation: contact-submit-wait 1.4s ease-in-out infinite;
+}
+
+@keyframes contact-submit-wait {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .68; }
+}
+
+.contact-form-error,
+.contact-success {
+  animation: contact-state-in 260ms var(--motion-ease) both;
+}
+
+@keyframes contact-state-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -692,6 +1025,48 @@ em {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-entrance > *,
+  .hero-headline-mark,
+  .status-blink,
+  .hero-slide,
+  .about-entrance > *,
+  .contact-entrance > *,
+  .contact-submit,
+  .contact-form-error,
+  .contact-success {
+    animation: none !important;
+  }
+
+  .secondary-cta,
+  .home-list-row,
+  .home-list-row::before,
+  .home-list-row svg,
+  .contact-card,
+  .contact-field,
+  .contact-submit {
+    transition: none !important;
+  }
+
+  .contact-card:hover,
+  .contact-card:focus-within,
+  .contact-card:active,
+  .contact-submit:hover:not(:disabled),
+  .contact-submit:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  .whatsapp-fab,
+  .whatsapp-fab::before,
+  .whatsapp-fab svg,
+  .whatsapp-fab__label {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .whatsapp-fab::before {
+    display: none;
   }
 
   html {

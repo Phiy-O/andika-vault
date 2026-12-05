@@ -6,10 +6,24 @@ import { SectionCard } from "../ui/SectionCard";
 import { InputField, TextareaField, FormField } from "../ui/FormField";
 import { LexKitEditor } from "@/components/admin/LexKitEditor";
 import { sanitizeContent } from "@/src/lib/sanitize";
+import {
+  buildPillarItem,
+  createEmptyPillar,
+  normalizePillarItem,
+  parseStackInput,
+  PILLAR_ICON_NAMES,
+  type PillarIconName,
+  type PillarItem,
+} from "@/src/lib/pillar-item";
+import {
+  buildTimelineItem,
+  createEmptyTimelineItem,
+  normalizeTimelineItem,
+  parseDeliverablesInput,
+  type TimelineItem,
+} from "@/src/lib/timeline-item";
 
 type JourneyItem = { title: string; body: string };
-type PillarItem = { title: string; description: string; tag: string };
-type TimelineItem = { title: string; description: string };
 
 function parseJSON<T>(value: string, fallback: T): T {
   try {
@@ -125,10 +139,24 @@ function JourneyEditor({ item, index, onUpdate, onRemove }: { item: JourneyItem;
   );
 }
 
-function PillarEditor({ item, index, onUpdate, onRemove }: { item: PillarItem; index: number; onUpdate: (index: number, item: PillarItem) => void; onRemove: (index: number) => void }) {
-  const [title, setTitle] = useState(item.title);
-  const [description, setDescription] = useState(item.description);
-  const [tag, setTag] = useState(item.tag);
+function PillarEditor({ item, index, onUpdate }: { item: PillarItem; index: number; onUpdate: (index: number, item: PillarItem) => void; onRemove: (index: number) => void }) {
+  const safeItem = normalizePillarItem(item);
+  const [title, setTitle] = useState(safeItem.title);
+  const [description, setDescription] = useState(safeItem.description);
+  const [tag, setTag] = useState(safeItem.tag);
+  const [icon, setIcon] = useState<PillarIconName>(safeItem.icon);
+  const [stack, setStack] = useState(safeItem.stack.join(", "));
+
+  const commit = (patch: Partial<PillarItem> = {}) => {
+    onUpdate(index, buildPillarItem(safeItem, {
+      title,
+      description,
+      tag,
+      icon,
+      stack: parseStackInput(stack),
+      ...patch,
+    }));
+  };
 
   return (
     <div className="space-y-2">
@@ -136,14 +164,14 @@ function PillarEditor({ item, index, onUpdate, onRemove }: { item: PillarItem; i
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        onBlur={() => onUpdate(index, { title, description, tag })}
+        onBlur={() => commit()}
         placeholder="Judul"
         className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
       />
       <textarea
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        onBlur={() => onUpdate(index, { title, description, tag })}
+        onBlur={() => commit()}
         placeholder="Deskripsi"
         rows={2}
         className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary resize-y"
@@ -152,17 +180,54 @@ function PillarEditor({ item, index, onUpdate, onRemove }: { item: PillarItem; i
         type="text"
         value={tag}
         onChange={(e) => setTag(e.target.value)}
-        onBlur={() => onUpdate(index, { title, description, tag })}
+        onBlur={() => commit()}
         placeholder="Tag"
+        className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
+      />
+      <select
+        value={icon}
+        onChange={(e) => {
+          const nextIcon = e.target.value as PillarIconName;
+          setIcon(nextIcon);
+          commit({ icon: nextIcon });
+        }}
+        aria-label="Pillar icon"
+        className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
+      >
+        {PILLAR_ICON_NAMES.map((name) => (
+          <option value={name} key={name}>{name}</option>
+        ))}
+      </select>
+      <input
+        type="text"
+        value={stack}
+        onChange={(e) => setStack(e.target.value)}
+        onBlur={() => commit()}
+        placeholder="Stack (comma separated)"
         className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
       />
     </div>
   );
 }
 
-function TimelineEditor({ item, index, onUpdate, onRemove }: { item: TimelineItem; index: number; onUpdate: (index: number, item: TimelineItem) => void; onRemove: (index: number) => void }) {
-  const [title, setTitle] = useState(item.title);
-  const [description, setDescription] = useState(item.description);
+function TimelineEditor({ item, index, onUpdate }: { item: TimelineItem; index: number; onUpdate: (index: number, item: TimelineItem) => void; onRemove: (index: number) => void }) {
+  const safeItem = normalizeTimelineItem(item);
+  const [title, setTitle] = useState(safeItem.title);
+  const [description, setDescription] = useState(safeItem.description);
+  const [year, setYear] = useState(safeItem.year);
+  const [category, setCategory] = useState(safeItem.category);
+  const [deliverables, setDeliverables] = useState(safeItem.deliverables.join(", "));
+
+  const commit = (patch: Partial<TimelineItem> = {}) => {
+    onUpdate(index, buildTimelineItem(safeItem, {
+      title,
+      description,
+      year,
+      category,
+      deliverables: parseDeliverablesInput(deliverables),
+      ...patch,
+    }));
+  };
 
   return (
     <div className="space-y-2">
@@ -170,17 +235,41 @@ function TimelineEditor({ item, index, onUpdate, onRemove }: { item: TimelineIte
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        onBlur={() => onUpdate(index, { title, description })}
-        placeholder="Judul / Periode"
+        onBlur={() => commit()}
+        placeholder="Judul"
         className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
       />
       <textarea
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        onBlur={() => onUpdate(index, { title, description })}
+        onBlur={() => commit()}
         placeholder="Deskripsi"
         rows={2}
         className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary resize-y"
+      />
+      <input
+        type="text"
+        value={year}
+        onChange={(e) => setYear(e.target.value)}
+        onBlur={() => commit()}
+        placeholder="Experience year"
+        className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
+      />
+      <input
+        type="text"
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+        onBlur={() => commit()}
+        placeholder="Category"
+        className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
+      />
+      <input
+        type="text"
+        value={deliverables}
+        onChange={(e) => setDeliverables(e.target.value)}
+        onBlur={() => commit()}
+        placeholder="Key deliverables (comma separated)"
+        className="w-full rounded border border-line bg-transparent px-3 py-1.5 text-sm focus:outline-none focus:border-primary"
       />
     </div>
   );
@@ -245,7 +334,7 @@ export function AboutForm() {
           value={settings.aboutPillars}
           onChange={(v) => updateField("aboutPillars", v)}
           renderItem={(props) => <PillarEditor {...props} />}
-          createEmpty={() => ({ title: "", description: "", tag: "" })}
+          createEmpty={createEmptyPillar}
           itemLabel={() => "Pillar"}
         />
       </FormField>
@@ -256,7 +345,7 @@ export function AboutForm() {
           value={settings.aboutTimeline}
           onChange={(v) => updateField("aboutTimeline", v)}
           renderItem={(props) => <TimelineEditor {...props} />}
-          createEmpty={() => ({ title: "", description: "" })}
+          createEmpty={createEmptyTimelineItem}
           itemLabel={() => "Item"}
         />
       </FormField>
