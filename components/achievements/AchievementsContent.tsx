@@ -256,7 +256,7 @@ export function AchievementsContent({ certificates }: { certificates: Certificat
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
                 className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-5 py-2.5 shadow-[2px_2px_0_#1b1b1b] transition-colors hover:bg-[#faf6ee] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
               >
-                {"LOAD MORE MILESTONES [â†“]"}
+                {"LOAD MORE MILESTONES [↓]"}
               </button>
             </div>
           )}
@@ -355,7 +355,7 @@ function FeaturedAchievement({
   return (
     <section>
       <div className={`${mono} mb-2 flex items-center justify-between gap-3 text-[#a9362e]`}>
-        <span>{"â˜… LEAD RECOGNITION // HIGHEST DISTINCTION"}</span>
+        <span>{"★ LEAD RECOGNITION // HIGHEST DISTINCTION"}</span>
         <span className="shrink-0 text-[#8b716e]">{`REF: ${cert.id.slice(0, 8).toUpperCase()}`}</span>
       </div>
 

@@ -27,10 +27,10 @@ export default async function ContactPage() {
   const { data: settings } = await getSiteSettings();
   const email = settings?.email ?? "andikapiyo12@gmail.com";
   const channels = [
-    { label: "DIRECT INBOX", value: email, href: `mailto:${email}`, icon: Mail, action: "DISPATCH â†—", accent: "#f16b5e" },
-    { label: "SOURCE REPOSITORIES", value: settings?.githubUrl ?? "GitHub profile", href: settings?.githubUrl, icon: Mail, action: "INSPECT REPOS â†—", accent: "#fffdf7" },
-    { label: "PROFESSIONAL NETWORK", value: settings?.linkedinUrl ?? "LinkedIn profile", href: settings?.linkedinUrl, icon: Mail, action: "CONNECT â†—", accent: "#73b8ff" },
-    { label: "PUBLIC BROADCAST", value: settings?.instagramUrl ?? "Instagram profile", href: settings?.instagramUrl, icon: Mail, action: "SIGNAL â†—", accent: "#fffdf7" },
+    { label: "DIRECT INBOX", value: email, href: `mailto:${email}`, icon: Mail, action: "DISPATCH ↗", accent: "#f16b5e" },
+    { label: "SOURCE REPOSITORIES", value: settings?.githubUrl ?? "GitHub profile", href: settings?.githubUrl, icon: Mail, action: "INSPECT REPOS ↗", accent: "#fffdf7" },
+    { label: "PROFESSIONAL NETWORK", value: settings?.linkedinUrl ?? "LinkedIn profile", href: settings?.linkedinUrl, icon: Mail, action: "CONNECT ↗", accent: "#73b8ff" },
+    { label: "PUBLIC BROADCAST", value: settings?.instagramUrl ?? "Instagram profile", href: settings?.instagramUrl, icon: Mail, action: "SIGNAL ↗", accent: "#fffdf7" },
   ];
 
   return (
@@ -112,7 +112,7 @@ export default async function ContactPage() {
                   href={href}
                   className={`${mono} inline-flex w-full items-center justify-center border border-[#1b1b1b] bg-[#fcf9f8] px-3 py-2 text-center transition-colors duration-200 hover:bg-[#f6f3f2] lg:min-w-[9.5rem]`}
                 >
-                  {label} â†—
+                  {label} ↗
                 </Link>
               ))}
             </div>
@@ -152,7 +152,7 @@ function Logistics() {
         <Info label="GPG / PGP FINGERPRINT" value="4A7F 8990 C001 54EE 812B 99D1" wide />
       </div>
       <p className="mt-3 text-xs leading-5 text-[#58413f]">
-        Direct channels are monitored continuously during weekdays. Average first-response SLA is within 24â€“48 hours
+        Direct channels are monitored continuously during weekdays. Average first-response SLA is within 24–48 hours
         for verified technical inquiries.
       </p>
     </div>

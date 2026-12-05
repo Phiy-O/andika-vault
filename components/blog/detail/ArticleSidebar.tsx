@@ -146,7 +146,7 @@ export function ArticleSidebar({
           rel="noreferrer"
           className="mt-2 inline-flex border border-[#e8e0d3] bg-[#fffdf7] px-1.5 py-0.5 font-mono text-[12px] text-[#58413f] transition-colors hover:border-[#1b1b1b] hover:text-[#a9362e]"
         >
-          /api/blog/rss â†—
+          /api/blog/rss ↗
         </a>
       </div>
     </aside>

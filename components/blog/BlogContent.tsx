@@ -358,7 +358,7 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
               }
               className={`${mono} mx-auto mt-8 block border-2 border-[#1b1b1b] bg-[#fffdf7] px-5 py-2 shadow-[2px_2px_0_#1b1b1b] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
             >
-              LOAD MORE ARTICLES [â†™]
+              LOAD MORE ARTICLES [↙]
             </button>
           )}
         </section>

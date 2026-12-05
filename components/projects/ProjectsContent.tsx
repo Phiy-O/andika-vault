@@ -227,7 +227,7 @@ export function ProjectsContent({ projects }: { projects: ProjectListItem[] }) {
               onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
               className={`${mono} mx-auto mt-8 block border-2 border-[#1b1b1b] bg-[#fffdf7] px-5 py-2 shadow-[2px_2px_0_#1b1b1b]`}
             >
-              LOAD MORE BUILDS [â†™]
+              LOAD MORE BUILDS [↙]
             </button>
           )}
         </section>
@@ -247,7 +247,7 @@ export function ProjectsContent({ projects }: { projects: ProjectListItem[] }) {
             href="/contact"
             className={`${mono} border-2 border-[#faf6ee] px-4 py-2 text-[#faf6ee]`}
           >
-            START A BUILD â†—
+            START A BUILD ↗
           </Link>
         </div>
       </div>
@@ -440,8 +440,8 @@ function Terminal({ project }: { project: ProjectListItem }) {
         </div>
         <p className="mt-1 text-[12px] tracking-[0.96px] text-[#9ccaff]">
           {live
-            ? "Build pipeline synced â€¢ live deployment active"
-            : "Build pipeline synced â€¢ stable build archived"}
+            ? "Build pipeline synced • live deployment active"
+            : "Build pipeline synced • stable build archived"}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           <Metric
@@ -466,19 +466,19 @@ function Terminal({ project }: { project: ProjectListItem }) {
         <p className="text-[#dcd9d9]">{"// App Router Route Manifest"}</p>
         <p>
           <span className="text-[#006c49]">GET</span>
-          {" /projects â†’ "}
+          {" /projects → "}
           <span className="text-[#fffdf7]">200 OK</span>
           <span className="text-[#8b716e]"> [14ms]</span>
         </p>
         <p>
           <span className="text-[#006c49]">GET</span>
-          {` /projects/${project.slug} â†’ `}
+          {` /projects/${project.slug} → `}
           <span className="text-[#fffdf7]">200 OK</span>
           <span className="text-[#8b716e]"> [42ms]</span>
         </p>
         <p>
           <span className="text-[#006c49]">GET</span>
-          {" /api/projects â†’ "}
+          {" /api/projects → "}
           <span className="text-[#fffdf7]">200 OK</span>
           <span className="text-[#8b716e]"> [19ms]</span>
         </p>

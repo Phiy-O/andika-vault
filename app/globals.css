@@ -158,7 +158,7 @@ em {
   text-decoration: underline;
 }
 
-/* Blog body (`.prose-content`) element styling â€” scoped so it doesn't leak
+/* Blog body (`.prose-content`) element styling — scoped so it doesn't leak
    to other pages that keep the global `em` design accent. */
 .prose-content em {
   font-family: inherit;
@@ -271,7 +271,7 @@ em {
   font-size: inherit;
 }
 
-/* Blog detail article body â€” numbered editorial sections, technical callouts,
+/* Blog detail article body — numbered editorial sections, technical callouts,
    terminal-style code blocks, and responsive data tables. */
 .article-prose {
   counter-reset: article-section;

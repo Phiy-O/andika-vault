@@ -50,7 +50,7 @@ function RelatedCard({ post }: { post: BlogPostListItem }) {
           <p className="font-mono text-[10px] uppercase tracking-[.08em] text-[#7b625f]">
             {formatArticleDate(post.publishedAt)}
             <span aria-hidden="true" className="mx-1.5">
-              â€¢
+              •
             </span>
             {formatReadTime(post.readTime)}
           </p>

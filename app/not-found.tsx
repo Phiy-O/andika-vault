@@ -78,7 +78,7 @@ export default function NotFound() {
 
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#1b1b1b] py-4">
         <span className={`${mono} text-[#58413f]`}>
-          Â© 2026 ANDIKA. BUILT WITH CARE.
+          © 2026 ANDIKA. BUILT WITH CARE.
         </span>
         <span className={`${mono} text-[#58413f]`}>
           <b className="mr-2 text-[#f16b5e]">#</b>STATUS // PAGE NOT FOUND

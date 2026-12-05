@@ -22,7 +22,7 @@ export async function Footer() {
           <Link className="inline-flex items-center gap-1 border border-foreground px-3 py-2 font-mono text-[9px] uppercase tracking-[.08em] transition-colors hover:bg-surface" href="#top">Back to top <ArrowUpRight size={12} aria-hidden="true" /></Link>
         </nav>
       </div>
-      <div className="mx-auto flex max-w-full flex-col gap-2 border-t border-line px-[5.5vw] py-5 font-mono text-[9px] uppercase tracking-[.08em] text-muted sm:flex-row sm:items-center sm:justify-between"><span>Â© 2026 Andika. Built with care.</span><span>Available for thoughtful work / Indonesia</span></div>
+      <div className="mx-auto flex max-w-full flex-col gap-2 border-t border-line px-[5.5vw] py-5 font-mono text-[9px] uppercase tracking-[.08em] text-muted sm:flex-row sm:items-center sm:justify-between"><span>© 2026 Andika. Built with care.</span><span>Available for thoughtful work / Indonesia</span></div>
     </footer>
   );
 }
