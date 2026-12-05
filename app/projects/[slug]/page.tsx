@@ -24,7 +24,7 @@ export async function generateMetadata({
     : await projectService.getVisibleBySlug(slug);
   if (!project) return { title: "Projects | Andika" };
   const siteUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
-  const image = project.thumbnail || project.screenshots?.[0] || `${siteUrl}/images/andika-profile.png`;
+  const image = project.thumbnail || project.screenshots?.[0] || `${siteUrl}/images/thumbnails/project-default.webp`;
   return {
     title: `${project.title} | Andika`,
     description: project.description,
