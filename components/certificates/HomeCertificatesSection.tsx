@@ -12,7 +12,7 @@ type HomeCertificatesSectionProps = {
   certificates: Certificate[];
 };
 
-const DEFAULT_CERT_IMAGE = "/images/thumbnails/achievements-default.png";
+const DEFAULT_CERT_IMAGE = "/images/thumbnails/achievements-default.webp";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -70,7 +70,7 @@ export function HomeCertificatesSection({
             <Card className="min-h-[360px] max-md:min-h-0">
               <div className="border-b border-foreground h-[220px] mb-6 overflow-hidden relative max-md:h-[180px]">
                 <img
-                  src={DEFAULT_CERT_IMAGE || cert.image}
+                  src={cert.image || DEFAULT_CERT_IMAGE}
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
                 />
