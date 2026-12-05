@@ -19,7 +19,7 @@ type BlogPost = {
 
 type Category = "all" | "perspective" | "personal" | "process";
 const ITEMS_PER_PAGE = 6;
-const DEFAULT_BLOG_THUMBNAIL = "/images/thumbnails/blog-default.png";
+const DEFAULT_BLOG_THUMBNAIL = "/images/thumbnails/blog-default.webp";
 const dateFormatter = new Intl.DateTimeFormat("en", { year: "numeric", month: "2-digit", day: "2-digit" });
 const categories: { value: Category; label: string }[] = [
   { value: "all", label: "ALL" }, { value: "perspective", label: "ENGINEERING" },
