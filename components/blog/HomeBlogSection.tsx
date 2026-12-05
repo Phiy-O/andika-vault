@@ -9,7 +9,7 @@ type HomeBlogSectionProps = {
   posts: BlogPost[];
 };
 
-const DEFAULT_BLOG_THUMBNAIL = "/images/thumbnails/blog-default.png";
+const DEFAULT_BLOG_THUMBNAIL = "/images/thumbnails/blog-default.webp";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
