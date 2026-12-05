@@ -8,7 +8,7 @@ import type { ProjectListItem } from "@/src/types";
 
 type FilterOption = "all" | "featured" | "product" | "tool";
 const ITEMS_PER_PAGE = 6;
-const DEFAULT_PROJECT_THUMBNAIL = "/images/thumbnails/projects-thumbnail.png";
+const DEFAULT_PROJECT_THUMBNAIL = "/images/thumbnails/project-default.webp";
 const mono = "font-mono text-[10px] font-bold uppercase tracking-[.1em]";
 const border = "border-2 border-[#1b1b1b]";
 const filters: { value: FilterOption; label: string }[] = [
