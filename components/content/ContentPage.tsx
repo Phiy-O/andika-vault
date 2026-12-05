@@ -12,7 +12,7 @@ type ContentPageProps = {
 export function ContentPage({ eyebrow, title, description, children }: ContentPageProps) {
   return (
     <>
-      <header className="mx-auto w-full py-[150px] px-[3vw] pb-[80px] max-md:py-[72px] max-md:px-4 max-md:pb-[75px]">
+      <header className="public-view mx-auto w-full py-[150px] px-[3vw] pb-[80px] max-md:py-[72px] max-md:px-4 max-md:pb-[75px]">
         <SectionEyebrow>{eyebrow}</SectionEyebrow>
         <h1>{title}</h1>
         <p className="text-muted text-[17px] leading-[1.7] max-w-[510px]">{description}</p>

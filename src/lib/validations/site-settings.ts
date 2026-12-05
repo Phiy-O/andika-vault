@@ -2,8 +2,8 @@ import { z } from "zod";
 import { safeUrlString } from "./url";
 
 const aboutJourneyItem = z.object({ title: z.string().min(1), body: z.string().min(1) });
-const aboutPillar = z.object({ title: z.string().min(1), description: z.string().min(1), tag: z.string().min(1) });
-const aboutTimelineItem = z.object({ title: z.string().min(1), description: z.string().min(1) });
+const aboutPillar = z.object({ title: z.string().min(1), description: z.string().min(1), tag: z.string().min(1), icon: z.enum(["Code2", "BrainCircuit", "Compass"]), stack: z.array(z.string().min(1)) });
+const aboutTimelineItem = z.object({ title: z.string().min(1), description: z.string().min(1), year: z.string(), category: z.string(), deliverables: z.array(z.string()) });
 
 // Guard JSON parsing so malformed config returns a validation issue instead
 // of throwing a raw SyntaxError out of the schema.
@@ -43,21 +43,19 @@ export const siteSettingsSchema = z.object({
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
 
 const journey = JSON.stringify([
-  { title: "Systems Architecture & Scalable Platforms", body: "Designing resilient services, practical APIs, and infrastructure that stays understandable under load." },
-  { title: "Full-Stack Development & Applied Tooling", body: "Connecting thoughtful interfaces with reliable backend behavior and useful developer workflows." },
-  { title: "Embedded Systems & Hardware Prototyping", body: "Learning from deterministic machines, physical constraints, and the systems beneath the screen." },
-  { title: "Foundations in Computer Science", body: "Keeping fundamentals close: algorithms, networking, operating systems, and data structures." },
+  { title: "How it started", body: "My path into software did not begin with polished templates or the newest framework. It began with taking things apart tracing how a small program talks to hardware, how a request moves through a network, and why a system behaves the way it does. That habit still shapes how I build today: understand the machinery first, then decide what belongs on top of it." },
+  { title: "How I work today", body: "These days I work where interfaces meet infrastructure. I build interfaces that stay predictable under real use, APIs and data layers that remain understandable as they grow, and small experiments that answer a specific question. I care less about clever abstraction and more about software that is easy to read, quick to reason about, and genuinely useful to the person using it." },
 ]);
 const pillars = JSON.stringify([
-  { title: "Web Applications", description: "Designing useful interfaces with clear state, responsive behavior, and durable frontend systems.", tag: "FRONTEND // UI" },
-  { title: "Backend & Systems", description: "Architecting APIs, business logic, databases, and distributed systems built to keep working.", tag: "BACKEND // API" },
-  { title: "Experiments & Exploration", description: "Exploring automation, hardware timers, algorithms, and low-level technical ideas.", tag: "TOOLS // LAB" },
+  { title: "Software Engineer", description: "Designing and shipping reliable applications with clean interfaces, typed APIs, and maintainable code.", tag: "DEV // SOFTWARE", icon: "Code2", stack: ["TypeScript", "Next.js", "PostgreSQL"] },
+  { title: "Artificial Intelligence", description: "Building practical intelligence with data pipelines, model integration, and evaluation grounded in real use cases.", tag: "AI // APPLIED", icon: "BrainCircuit", stack: ["Python", "LLM APIs", "Evaluation"] },
+  { title: "Exploration", description: "Testing ideas across automation, hardware, and interfaces through small prototypes and measurable experiments.", tag: "LAB // EXPLORE", icon: "Compass", stack: ["ESP32", "Prototyping", "Tooling"] },
 ]);
 const timeline = JSON.stringify([
-  { title: "Systems Architecture & Scalable Platforms", description: "Designing resilient services, practical APIs, and infrastructure that stays understandable under load." },
-  { title: "Full-Stack Development & Applied Tooling", description: "Connecting thoughtful interfaces with reliable backend behavior and useful developer workflows." },
-  { title: "Embedded Systems & Hardware Prototyping", description: "Learning from deterministic machines, physical constraints, and the systems beneath the screen." },
-  { title: "Foundations in Computer Science", description: "Keeping fundamentals close: algorithms, networking, operating systems, and data structures." },
+  { title: "Learning the fundamentals", description: "Started with algorithms, networking, and the habit of asking how systems really work.", year: "2018 to 2020", category: "Academic", deliverables: ["Foundations of algorithms", "First systems experiments"] },
+  { title: "Building full-stack products", description: "Moved from isolated experiments to applications with real interfaces, APIs, and persistent data.", year: "2020 to 2022", category: "Full-stack", deliverables: ["Production web apps", "Persistent data layers"] },
+  { title: "Working with distributed systems", description: "Added cloud platforms, CI workflows, and databases so ideas survive beyond a local machine.", year: "2022 to 2024", category: "Architecture", deliverables: ["Cloud pipelines", "CI workflows"] },
+  { title: "Exploring AI & interactive ideas", description: "Now splitting time between applied intelligence, data visualization, and interactive engines.", year: "2024 to Present", category: "AI Lab", deliverables: ["Applied AI prototypes", "Interactive experiments"] },
 ]);
 
 export const SITE_SETTINGS_DEFAULTS: SiteSettings = {
@@ -66,16 +64,16 @@ export const SITE_SETTINGS_DEFAULTS: SiteSettings = {
   githubUrl: "https://github.com",
   instagramUrl: "https://instagram.com",
   resumeUrl: "/resume/dummy-resume.pdf",
-  aboutName: "Elias Reid",
-  aboutRole: "Dev Architect",
-  aboutLocation: "Seattle, WA [PST/UTC-8]",
-  aboutFocus: "Distributed State & Edge",
-  aboutIntro: "Hi, I'm a software developer with a strong interest in building useful applications and understanding the systems behind them. I enjoy working across frontend interfaces, backend architecture, and practical technology experiments with deterministic behavior and mechanical rigor.",
-  aboutDiscipline: "Full-Stack & Distributed Systems",
-  aboutPhilosophy: "Deterministic, resilient, pragmatic",
-  aboutRuntime: "Go · TypeScript · Linux Kernel",
+  aboutName: "Andika",
+  aboutRole: "Software Engineer",
+  aboutLocation: "Indonesia [UTC+7]",
+  aboutFocus: "Applied AI & Reliable Systems",
+  aboutIntro: "I'm Andika, a software engineer who believes in ideas worth thinking about and then building. I turn them into useful applications, reliable systems, and practical technical experiments, with attention to both the interface people touch and the machinery underneath.",
+  aboutDiscipline: "Frontend, Backend & Applied AI",
+  aboutPhilosophy: "Useful, reliable, thoughtfully simple",
+  aboutRuntime: "TypeScript · Python · PostgreSQL",
   aboutJourney: journey,
   aboutPillars: pillars,
   aboutTimeline: timeline,
-  aboutQuote: "Simple architectures fail in simple, observable ways. Complex architectures fail catastrophically.",
+  aboutQuote: "Ideas are worth thinking about. Then they are worth building.",
 };

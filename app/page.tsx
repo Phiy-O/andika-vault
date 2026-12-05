@@ -1,5 +1,6 @@
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
+import { WhatsAppFab } from "../components/layout/WhatsAppFab";
 import { HomeProjectsSection } from "../components/projects";
 import { HomeApproach, HomeCapabilities, HomeContactSection, HomeHero, HomeMilestones, HomeWriting } from "../components/home";
 import { skillService, blogPostService, projectService, certificateService } from "@/src/services";
@@ -18,7 +19,7 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#f4ebdc] text-[#1d1d1b]">
+    <main className="public-view min-h-screen bg-[#faf6ee] text-[#1b1b1b]">
       <Navbar />
       <HomeHero resumeUrl={settings?.data?.resumeUrl} />
       <HomeApproach />
@@ -28,6 +29,7 @@ export default async function Home() {
       <HomeMilestones certificates={certificates as Certificate[]} />
       <HomeContactSection email={settings?.data?.email} />
       <Footer />
+      <WhatsAppFab />
     </main>
   );
 }

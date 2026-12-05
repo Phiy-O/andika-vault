@@ -9,7 +9,7 @@ type PageHeroProps = {
 
 export function PageHero({ eyebrow, title, description }: PageHeroProps) {
   return (
-    <header className="relative mx-auto w-full py-[150px] px-[3vw] pb-[80px] max-md:py-[72px] max-md:px-4 max-md:pb-[75px] overflow-hidden">
+    <header className="public-view relative mx-auto w-full py-[150px] px-[3vw] pb-[80px] max-md:py-[72px] max-md:px-4 max-md:pb-[75px] overflow-hidden">
       {/* decorative glow */}
       <div
         className="absolute left-[-8%] top-[-20%] h-[520px] w-[520px] rounded-none opacity-[.08] blur-[120px] pointer-events-none"

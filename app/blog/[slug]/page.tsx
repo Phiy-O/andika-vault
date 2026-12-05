@@ -11,6 +11,10 @@ import {
   formatReadTime,
 } from "@/components/blog/detail/article-content";
 import {
+  DEFAULT_BLOG_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
+import {
   buildArticleContent,
   type TocHeading,
 } from "@/src/lib/article-content";
@@ -32,7 +36,10 @@ export async function generateMetadata({
     : await blogPostService.getVisibleBySlug(slug);
   if (!post) return { title: "Blog | Andika" };
   const siteUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
-  const image = post.thumbnail || `${siteUrl}/images/andika-profile.png`;
+  const image = resolveThumbnail(
+    post.thumbnail,
+    `${siteUrl}${DEFAULT_BLOG_THUMBNAIL}`,
+  );
   return {
     title: `${post.title} | Andika`,
     description: post.excerpt,

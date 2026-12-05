@@ -105,7 +105,7 @@ export default async function LoginPage({
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-[1500px] flex-1 border-x-2 border-foreground lg:grid-cols-[1.08fr_.92fr]">
+      <main className="public-view mx-auto grid w-full max-w-[1500px] flex-1 border-x-2 border-foreground lg:grid-cols-[1.08fr_.92fr]">
         <section
           aria-labelledby="login-heading"
           className="flex flex-col justify-between gap-10 border-b-2 border-foreground px-5 py-7 sm:px-8 sm:py-12 lg:border-b-0 lg:border-r-2 lg:px-12 lg:py-14 xl:px-16"

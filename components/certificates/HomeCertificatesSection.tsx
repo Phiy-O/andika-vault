@@ -6,13 +6,15 @@ import { useState } from "react";
 import { SectionEyebrow } from "../content/SectionEyebrow";
 import { Card } from "../content/Card";
 import { CertificateModal } from "./CertificateModal";
+import {
+  DEFAULT_ACHIEVEMENT_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
 import type { Certificate } from "@prisma/client";
 
 type HomeCertificatesSectionProps = {
   certificates: Certificate[];
 };
-
-const DEFAULT_CERT_IMAGE = "/images/thumbnails/achievements-default.png";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -70,7 +72,7 @@ export function HomeCertificatesSection({
             <Card className="min-h-[360px] max-md:min-h-0">
               <div className="border-b border-foreground h-[220px] mb-6 overflow-hidden relative max-md:h-[180px]">
                 <img
-                  src={DEFAULT_CERT_IMAGE || cert.image}
+                  src={resolveThumbnail(cert.image, DEFAULT_ACHIEVEMENT_THUMBNAIL)}
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
                 />

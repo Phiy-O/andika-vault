@@ -2,6 +2,7 @@ export type HomeCertificate = {
   id: string;
   title: string;
   issuer: string;
+  category: "CERTIFICATION" | "AWARD" | "COMPETITION" | "COMMUNITY_OPENSOURCE";
   issueDate: string;
   credentialUrl?: string;
   image?: string;
@@ -10,13 +11,14 @@ export type HomeCertificate = {
   isVisible: boolean;
 };
 
-const CERT_DEFAULT_IMAGE = "/images/thumbnails/achievements-default.png";
+const CERT_DEFAULT_IMAGE = "/images/thumbnails/achievement-default-thumbnail.jpg";
 
 export const homeCertificates: HomeCertificate[] = [
   {
     id: "frontend-development",
     title: "Frontend Development",
     issuer: "Meta",
+    category: "CERTIFICATION",
     issueDate: "2024-09-15",
     credentialUrl: "#",
     image: CERT_DEFAULT_IMAGE,
@@ -29,6 +31,7 @@ export const homeCertificates: HomeCertificate[] = [
     id: "full-stack-development",
     title: "Full-Stack Development",
     issuer: "freeCodeCamp",
+    category: "CERTIFICATION",
     issueDate: "2024-06-20",
     credentialUrl: "#",
     image: CERT_DEFAULT_IMAGE,
@@ -41,6 +44,7 @@ export const homeCertificates: HomeCertificate[] = [
     id: "ux-design",
     title: "UX Design",
     issuer: "Google",
+    category: "CERTIFICATION",
     issueDate: "2024-03-10",
     credentialUrl: "#",
     image: CERT_DEFAULT_IMAGE,
@@ -53,6 +57,7 @@ export const homeCertificates: HomeCertificate[] = [
     id: "javascript-algorithms",
     title: "JavaScript Algorithms & Data Structures",
     issuer: "freeCodeCamp",
+    category: "CERTIFICATION",
     issueDate: "2024-01-22",
     credentialUrl: "#",
     image: CERT_DEFAULT_IMAGE,
@@ -65,6 +70,7 @@ export const homeCertificates: HomeCertificate[] = [
     id: "aws-cloud-practitioner",
     title: "AWS Cloud Practitioner",
     issuer: "Amazon Web Services",
+    category: "CERTIFICATION",
     issueDate: "2023-11-10",
     credentialUrl: "#",
     image: CERT_DEFAULT_IMAGE,

@@ -56,7 +56,7 @@ export const milestones: Milestone[] = [
   {
     id: "rentalin-concept",
     year: "2024",
-    title: "Built Rentalin — a rental marketplace concept",
+    title: "Built Rentalin, a rental marketplace concept",
     detail:
       "Developed a full-stack rental platform prototype with Next.js, Prisma, and PostgreSQL, focusing on clean UX and intuitive property discovery.",
     sortOrder: 6,
@@ -76,7 +76,7 @@ export const milestones: Milestone[] = [
     year: "2023",
     title: "Wrote my first line of code",
     detail:
-      "Started the journey with HTML, CSS, and basic JavaScript — the foundation that sparked everything that followed.",
+      "Started the journey with HTML, CSS, and basic JavaScript, the foundation that sparked everything that followed.",
     sortOrder: 8,
     isVisible: true,
   },

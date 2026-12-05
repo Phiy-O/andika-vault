@@ -169,7 +169,7 @@ export function DeleteProjectDialog({
                 ? pluralize(count, allMarkdown ? "Markdown Article" : "Article")
                 : primary
                   ? articleLabel(primary)
-                  : "—"}
+                  : "N/A"}
             </dd>
           </dl>
         </div>

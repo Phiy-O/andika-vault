@@ -26,7 +26,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={showToast}>
       {children}
-      {/* Toast stack — fixed bottom-right, above everything */}
+      {/* Toast stack, fixed bottom-right, above everything */}
       <div className="pointer-events-none fixed bottom-4 left-4 right-4 z-[9999] flex flex-col gap-2 sm:bottom-6 sm:left-auto sm:right-6 sm:w-full sm:max-w-sm">
         {toasts.map((t) => (
           <div

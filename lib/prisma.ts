@@ -1,6 +1,14 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { withTransientRetry } from "@/src/lib/prisma-retry";
+import {
+  isTransientConnectionError,
+  withTransientRetry,
+} from "@/src/lib/prisma-retry";
+import {
+  createReadCache,
+  createReadCacheKey,
+  queryWithStaleFallback,
+} from "@/src/lib/prisma-read-cache";
 
 /**
  * Build workers are limited separately in next.config.ts (experimental.cpus),
@@ -48,12 +56,31 @@ function createBasePrisma() {
 type BasePrisma = ReturnType<typeof createBasePrisma>;
 type ExtendedPrisma = ReturnType<typeof extendPrisma>;
 
+const readCache = createReadCache();
+
 function extendPrisma(client: BasePrisma) {
   return client.$extends({
     query: {
-      async $allOperations({ operation, args, query }) {
-        if (!READ_OPERATIONS.has(operation)) return query(args);
-        return withTransientRetry(() => query(args));
+      async $allOperations({ model, operation, args, query }) {
+        if (!READ_OPERATIONS.has(operation)) {
+          const result = await query(args);
+          // Mutations invalidate everything cached earlier in this process.
+          readCache.clear();
+          return result;
+        }
+
+        const key = createReadCacheKey(operation, args, model);
+        return queryWithStaleFallback({
+          operation,
+          key,
+          cache: readCache,
+          isTransient: isTransientConnectionError,
+          run: () => withTransientRetry(() => query(args)),
+          onFallback: (failedOperation) =>
+            console.warn(
+              `[prisma] ${failedOperation} could not reach the database; serving the last known good result from this process.`
+            ),
+        });
       },
     },
   });

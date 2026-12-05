@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { optimizeCloudinaryUrl } from "@/src/lib/cloudinary-url";
+import { resolveThumbnail } from "@/src/lib/default-thumbnails";
 import {
   DEFAULT_BLOG_THUMBNAIL,
   formatTag,
@@ -34,9 +35,10 @@ export function ArticleFigure({
   thumbnail,
 }: ArticleFigureProps) {
   const theme = getCategoryTheme(category);
-  const cover = thumbnail
-    ? optimizeCloudinaryUrl(thumbnail, 1600)
-    : DEFAULT_BLOG_THUMBNAIL;
+  const cover = optimizeCloudinaryUrl(
+    resolveThumbnail(thumbnail, DEFAULT_BLOG_THUMBNAIL),
+    1600,
+  );
   const tagItems = tags.length > 0 ? tags.slice(0, 4) : [category];
 
   return (
@@ -146,7 +148,7 @@ export function ArticleFigure({
 
         <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8e0d3] pt-4 font-mono text-[11px] leading-[1.5] text-[#58413f]">
           <p className="max-w-[720px]">
-            <span className="font-bold text-[#1b1b1b]">Fig. 01 —</span> Cover
+            <span className="font-bold text-[#1b1b1b]">Fig. 01:</span> Cover
             artifact filed under {category.toLowerCase()} engineering, {date}.
           </p>
           <span className="border border-[#1b1b1b] bg-[#faf6ee] px-2 py-1 font-mono text-[10px] tracking-[.05em]">

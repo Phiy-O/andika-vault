@@ -87,6 +87,7 @@ export const certificateListSelect = {
   id: true,
   title: true,
   issuer: true,
+  category: true,
   issueDate: true,
   credentialUrl: true,
   image: true,

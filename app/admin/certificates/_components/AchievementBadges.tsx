@@ -2,6 +2,10 @@ import { Award } from "lucide-react";
 import type { CertificateListItem } from "@/src/types";
 import { WorkspaceThumbnail } from "@/components/admin/workspace/WorkspaceThumbnail";
 import { WorkspaceFlagBadge } from "@/components/admin/workspace/WorkspaceBadges";
+import {
+  DEFAULT_ACHIEVEMENT_THUMBNAIL,
+  resolveThumbnail,
+} from "@/src/lib/default-thumbnails";
 import { hasCredential } from "./achievement-utils";
 
 export function AchievementThumbnail({
@@ -13,7 +17,7 @@ export function AchievementThumbnail({
 }) {
   return (
     <WorkspaceThumbnail
-      src={achievement.image}
+      src={resolveThumbnail(achievement.image, DEFAULT_ACHIEVEMENT_THUMBNAIL)}
       size={size}
       fallback={
         <Award
