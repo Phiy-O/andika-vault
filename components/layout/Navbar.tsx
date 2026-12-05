@@ -15,7 +15,7 @@ const navigationItems = [
   { label: "Contact", href: "/contact" },
 ];
 
-const navLinkClasses = "font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[#595652] transition-colors duration-200 py-[5px] relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-full after:bg-[#f46d66] after:scale-x-0 after:origin-right after:transition-transform after:duration-300 hover:text-[#1d1d1b] focus-visible:text-[#1d1d1b] hover:after:scale-x-100 hover:after:origin-left max-md:py-[14px] max-md:after:bottom-[7px]";
+const navLinkClasses = "relative py-[5px] font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[#58413f] transition-colors duration-200 after:pointer-events-none after:absolute after:inset-0 after:scale-[.85] after:border-2 after:border-[#f16b5e] after:opacity-0 after:shadow-[3px_3px_0_#1b1b1b] after:transition-[transform,opacity] after:duration-300 after:content-[''] hover:text-[#1b1b1b] hover:after:scale-100 hover:after:opacity-100 focus-visible:!outline-none focus-visible:text-[#1b1b1b] focus-visible:after:scale-100 focus-visible:after:opacity-100 active:after:translate-x-[2px] active:after:translate-y-[2px] max-md:py-[14px]";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -95,7 +95,7 @@ export function Navbar() {
         </Link>
       </header>
 
-      {/* Mobile sidebar — outside header so navbar scroll effect doesn't affect it */}
+      {/* Mobile sidebar ΓÇö outside header so navbar scroll effect doesn't affect it */}
       <nav
         ref={panelRef}
         role="dialog"

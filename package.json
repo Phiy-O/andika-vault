@@ -19,7 +19,8 @@
     "test:security": "tsx scripts/test-security-hardening.ts",
     "test:login-limit": "tsx scripts/test-login-limit.ts",
     "test:hero-slider": "tsx scripts/test-hero-slider.ts",
-    "test": "pnpm run test:retry && pnpm run test:validation && pnpm run test:guards && pnpm run test:revalidation && pnpm run test:db-pool && pnpm run test:singleton && pnpm run test:batch1 && pnpm run test:batch2 && pnpm run test:batch3 && pnpm run test:security && pnpm run test:login-limit && pnpm run test:hero-slider"
+    "test": "pnpm run test:retry && pnpm run test:validation && pnpm run test:guards && pnpm run test:revalidation && pnpm run test:db-pool && pnpm run test:singleton && pnpm run test:batch1 && pnpm run test:batch2 && pnpm run test:batch3 && pnpm run test:security && pnpm run test:login-limit && pnpm run test:hero-slider && pnpm run test:navbar-hover",
+    "test:navbar-hover": "tsx scripts/test-navbar-hover.ts"
   },
   "dependencies": {
     "@lexical/html": "^0.48.0",
