@@ -46,7 +46,7 @@ async function main() {
       },
     });
   }
-  for (const post of dummyPosts) await prisma.blogPost.upsert({ where: { slug: post.slug }, update: {}, create: { title: post.title, slug: post.slug, excerpt: post.excerpt, body: post.body, bodyFormat: "markdown", category: post.category, readTime: post.readTime, publishedAt: new Date(post.date), thumbnail: "/images/thumbnails/blog-default-thumbnail.jpg", isVisible: true, sortOrder: post.sortOrder } });
+  for (const post of dummyPosts) await prisma.blogPost.upsert({ where: { slug: post.slug }, update: {}, create: { title: post.title, slug: post.slug, excerpt: post.excerpt, body: post.body, bodyFormat: "markdown", category: post.category, readTime: post.readTime, publishedAt: new Date(post.date), thumbnail: "/images/thumbnails/blog-default.webp", isVisible: true, sortOrder: post.sortOrder } });
   // ── Projects ──
   for (const project of homeProjects) {
     await prisma.project.upsert({
@@ -70,7 +70,7 @@ async function main() {
       },
     });
   }
-  for (const project of dummyProjects) await prisma.project.upsert({ where: { slug: project.slug }, update: {}, create: { title: project.title, slug: project.slug, description: project.description, body: project.body, bodyFormat: "markdown", thumbnail: "/images/thumbnails/project-default-thumbnail.jpg", screenshots: ["/images/thumbnails/project-default-thumbnail.jpg"], techStack: project.techStack, category: project.category, featured: false, sortOrder: project.sortOrder, isVisible: true } });
+  for (const project of dummyProjects) await prisma.project.upsert({ where: { slug: project.slug }, update: {}, create: { title: project.title, slug: project.slug, description: project.description, body: project.body, bodyFormat: "markdown", thumbnail: "/images/thumbnails/project-default.webp", screenshots: ["/images/thumbnails/project-default.webp"], techStack: project.techStack, category: project.category, featured: false, sortOrder: project.sortOrder, isVisible: true } });
   // ── Certificates ──
   for (const cert of homeCertificates) {
     await prisma.certificate.upsert({
@@ -90,7 +90,7 @@ async function main() {
       },
     });
   }
-  for (const cert of dummyCertificates) await prisma.certificate.upsert({ where: { id: cert.id }, update: {}, create: { id: cert.id, title: cert.title, issuer: cert.issuer, category: "COMMUNITY_OPENSOURCE", issueDate: new Date(cert.date), description: cert.description, image: "/images/thumbnails/achievement-default-thumbnail.jpg", isVisible: true, sortOrder: cert.sortOrder } });
+  for (const cert of dummyCertificates) await prisma.certificate.upsert({ where: { id: cert.id }, update: {}, create: { id: cert.id, title: cert.title, issuer: cert.issuer, category: "COMMUNITY_OPENSOURCE", issueDate: new Date(cert.date), description: cert.description, image: "/images/thumbnails/achievements-default.webp", isVisible: true, sortOrder: cert.sortOrder } });
   console.log(`  ✓ ${dummyCertificates.length} database dummy achievements`);
 
   // ── Skills ──

@@ -11,7 +11,7 @@ export type HomeCertificate = {
   isVisible: boolean;
 };
 
-const CERT_DEFAULT_IMAGE = "/images/thumbnails/achievement-default-thumbnail.jpg";
+const CERT_DEFAULT_IMAGE = "/images/thumbnails/achievements-default.webp";
 
 export const homeCertificates: HomeCertificate[] = [
   {
