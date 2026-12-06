@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { HeroImageSlider } from "./HeroImageSlider";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const mono = "font-mono text-[10px] font-bold uppercase tracking-[.1em]";
 const ctaBase = `${mono} inline-flex items-center gap-2 border-2 border-[#1b1b1b] px-5 py-3 transition-all duration-200 hover:brightness-[1.05] hover:shadow-[0_0_16px_rgba(255,255,255,.25)] hover:text-[#ebebeb] hover:-translate-y-0.5`;
 
-export function HomeHero({ resumeUrl }: { resumeUrl?: string | null }) {
+export function HomeHero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="mx-auto grid w-full gap-10 border-b-2 border-[#1b1b1b] px-[5.5vw] pb-12 pt-24 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-8 lg:pb-16 lg:pt-32">
       <div className="hero-entrance">
@@ -23,7 +23,6 @@ export function HomeHero({ resumeUrl }: { resumeUrl?: string | null }) {
         <div className="mt-7 flex flex-wrap gap-3">
           <Link className={`${ctaBase} bg-[#f16b5e] shadow-[4px_4px_0_#1b1b1b]`} href="#projects">EXPLORE MY WORK <ArrowUpRight size={14} /></Link>
           <Link className={`${ctaBase} bg-[#fffdf7] shadow-[3px_3px_0_#1b1b1b]`} href="/about">MORE ABOUT ME <ArrowUpRight size={14} /></Link>
-          {resumeUrl && <a className={`${mono} secondary-cta inline-flex items-center gap-2 border-2 border-[#1b1b1b] bg-[#fffdf7] px-4 py-3`} href={resumeUrl} download>CV <Download size={14} /></a>}
         </div>
         <div className="mt-8 border-t-2 border-[#1b1b1b]/20 pt-3">
           <span className={`${mono} text-[#58413f]`}><b className="mr-2 text-[#f16b5e]">#</b>SOFTWARE DEVELOPMENT / ARTIFICIAL INTELLIGENCE / ENGINEERING</span>

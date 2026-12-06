@@ -21,7 +21,7 @@ export default async function Home() {
   return (
     <main className="public-view min-h-screen bg-background text-[#1b1b1b]">
       <Navbar />
-      <HomeHero resumeUrl={settings?.data?.resumeUrl} />
+      <HomeHero />
       <HomeApproach />
       <HomeProjectsSection projects={projects as Project[]} />
       <HomeCapabilities skills={skills as Skill[]} />

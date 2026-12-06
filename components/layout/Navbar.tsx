@@ -90,7 +90,7 @@ export function Navbar() {
         </nav>
 
         <Link className="items-center bg-[#e76f51] border border-foreground rounded-none text-foreground shadow-[3px_3px_0_var(--foreground)] inline-flex text-sm font-semibold gap-2 py-[11px] px-6 transition-all duration-200 hover:brightness-[1.05] hover:shadow-[0_0_16px_rgba(255,255,255,.25)] hover:text-[#ebebeb] hover:-translate-y-0.5 max-md:order-3 max-md:py-2 max-md:px-4 max-md:text-[10px]" href="/contact" onClick={closeMenu}>
-          Hire Me
+          Let&apos;s Collaborate
           <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
       </header>
