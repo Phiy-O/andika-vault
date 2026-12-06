@@ -25,6 +25,10 @@ export const siteSettingsSchema = z.object({
   instagramUrl: safeUrlString,
   // Resume / CV
   resumeUrl: safeUrlString,
+  // Admin profile
+  adminName: z.string().min(1),
+  adminRole: z.string().min(1),
+  adminAvatarUrl: safeUrlString,
   // About
   aboutName: z.string().min(1),
   aboutRole: z.string().min(1),
@@ -60,6 +64,9 @@ const timeline = JSON.stringify([
 
 export const SITE_SETTINGS_DEFAULTS: SiteSettings = {
   email: "andikapiyo12@gmail.com",
+  adminName: "Andika Piyo",
+  adminRole: "Full-stack Developer",
+  adminAvatarUrl: "/images/andika-profile.png",
   linkedinUrl: "https://linkedin.com",
   githubUrl: "https://github.com",
   instagramUrl: "https://instagram.com",

@@ -10,8 +10,9 @@ export default async function AdminLayout({
 }) {
   const { data: settings } = await getSiteSettings();
   const profile = {
-    name: settings?.aboutName?.trim() || "Studio Admin",
-    role: settings?.aboutRole?.trim() || "Content Manager",
+    name: settings?.adminName?.trim() || "Studio Admin",
+    role: settings?.adminRole?.trim() || "Content Manager",
+    avatarUrl: settings?.adminAvatarUrl?.trim() ?? "",
   };
 
   return (

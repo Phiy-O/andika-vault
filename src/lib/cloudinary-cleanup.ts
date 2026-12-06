@@ -5,15 +5,17 @@ import {
   default as cloudinary,
   publicIdFromUrl,
 } from "./cloudinary";
+import { collectSettingReferences } from "./cloudinary-references";
 
 // Delete old Cloudinary uploads that are no longer referenced by ANY entity.
 export async function cleanupOrphanCloudinaryImages(minAgeHours = 24) {
-  const [posts, projects, certificates] = await Promise.all([
+  const [posts, projects, certificates, settings] = await Promise.all([
     prisma.blogPost.findMany({ select: { thumbnail: true, body: true } }),
     prisma.project.findMany({
       select: { thumbnail: true, screenshots: true, body: true },
     }),
     prisma.certificate.findMany({ select: { image: true, description: true } }),
+    prisma.siteSetting.findMany({ select: { value: true } }),
   ]);
 
   const referenced = new Set<string>();
@@ -35,6 +37,9 @@ export async function cleanupOrphanCloudinaryImages(minAgeHours = 24) {
     addUrl(certificate.image);
     bodies.push(certificate.description);
   }
+  const settingRefs = collectSettingReferences(settings);
+  settingRefs.urls.forEach(addUrl);
+  bodies.push(...settingRefs.bodies);
 
   const allResources: Array<{ public_id: string; created_at: string }> = [];
   let nextCursor: string | undefined;
@@ -73,12 +78,13 @@ export async function cleanupCloudinaryImages(urls: string[]) {
   );
   if (!candidates.length) return;
 
-  const [posts, projects, certificates] = await Promise.all([
+  const [posts, projects, certificates, settings] = await Promise.all([
     prisma.blogPost.findMany({ select: { thumbnail: true, body: true } }),
     prisma.project.findMany({
       select: { thumbnail: true, screenshots: true, body: true },
     }),
     prisma.certificate.findMany({ select: { image: true, description: true } }),
+    prisma.siteSetting.findMany({ select: { value: true } }),
   ]);
 
   const inUse = new Set<string>();
@@ -100,6 +106,9 @@ export async function cleanupCloudinaryImages(urls: string[]) {
     addReference(c.image);
     if (c.description) bodies.push(c.description);
   }
+  const settingRefs = collectSettingReferences(settings);
+  settingRefs.urls.forEach(addReference);
+  bodies.push(...settingRefs.bodies);
 
   for (const url of candidates) {
     const publicId = publicIdFromUrl(url);

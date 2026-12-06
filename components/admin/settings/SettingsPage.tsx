@@ -3,6 +3,7 @@
 import { SettingsProvider } from "./hooks/useSettings";
 import { ContactSocialForm } from "./forms/ContactSocialForm";
 import { AboutForm } from "./forms/AboutForm";
+import { AdminProfileForm } from "./forms/AdminProfileForm";
 import { ResumeCVForm } from "./forms/ResumeCVForm";
 import { Tabs } from "./ui/Tabs";
 import { SettingsFormContent } from "./SettingsFormContent";
@@ -37,6 +38,13 @@ export function SettingsPage() {
               </svg>
               Profil / About
             </Tabs.Trigger>
+            <Tabs.Trigger tabId="admin-profile">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+              </svg>
+              Admin Profile
+            </Tabs.Trigger>
             <Tabs.Trigger tabId="resume">
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -56,6 +64,9 @@ export function SettingsPage() {
               </Tabs.Panel>
               <Tabs.Panel tabId="about">
                 <AboutForm />
+              </Tabs.Panel>
+              <Tabs.Panel tabId="admin-profile">
+                <AdminProfileForm />
               </Tabs.Panel>
               <Tabs.Panel tabId="resume">
                 <ResumeCVForm />

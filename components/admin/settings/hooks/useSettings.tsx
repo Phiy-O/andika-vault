@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
 import type { SiteSettings } from "@/src/lib/validations/site-settings";
 import { updateSiteSettings } from "@/src/actions/site-setting";
@@ -24,6 +25,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const showToast = useToast();
+  const router = useRouter();
 
     // Fetch settings on mount
   useEffect(() => {
@@ -60,6 +62,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         return false;
       }
       showToast("Pengaturan berhasil disimpan");
+      router.refresh();
       return true;
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Gagal menyimpan pengaturan";
@@ -69,7 +72,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     } finally {
       setIsSaving(false);
     }
-  }, [settings, showToast]);
+  }, [router, settings, showToast]);
 
   const resetSettings = useCallback(() => {
     setSettings(SITE_SETTINGS_DEFAULTS);

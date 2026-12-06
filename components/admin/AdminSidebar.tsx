@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
+import { adminInitials, resolveAdminAvatar } from "@/src/lib/admin-avatar";
 import {
   Award,
   ExternalLink,
@@ -19,6 +20,7 @@ import {
 export type AdminProfile = {
   name: string;
   role: string;
+  avatarUrl: string;
 };
 
 const groups = [
@@ -45,13 +47,6 @@ const groups = [
   },
 ];
 
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "ST";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
 export function AdminSidebar({
   profile,
   className = "",
@@ -62,7 +57,8 @@ export function AdminSidebar({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const mono = initials(profile.name);
+  const mono = adminInitials(profile.name);
+  const avatar = resolveAdminAvatar(profile.name, profile.avatarUrl);
 
   return (
     <aside
@@ -149,13 +145,20 @@ export function AdminSidebar({
         </Link>
 
         <div className="mt-2 flex items-center gap-2 border-t-2 border-line pt-2">
-          <Image
-            src="/images/andika-profile.png"
-            alt=""
-            width={32}
-            height={32}
-            className="size-8 shrink-0 rounded-full border-2 border-line object-cover"
-          />
+          {avatar.kind === "image" ? (
+            <Image
+              src={avatar.src}
+              alt=""
+              width={32}
+              height={32}
+              unoptimized
+              className="size-8 shrink-0 rounded-full border-2 border-line object-cover"
+            />
+          ) : (
+            <span className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-line bg-foreground font-space text-[10px] font-bold text-background">
+              {avatar.text}
+            </span>
+          )}
           <div className="min-w-0 flex-1">
             <p className="truncate font-space text-[12px] font-bold leading-4">
               {profile.name}

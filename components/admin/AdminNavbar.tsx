@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
+import { resolveAdminAvatar } from "@/src/lib/admin-avatar";
 import { AdminSidebar, type AdminProfile } from "./AdminSidebar";
 import { useDialogA11y } from "@/components/ui/useDialogA11y";
 
@@ -46,6 +47,7 @@ export function AdminNavbar({ profile }: { profile: AdminProfile }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const label = currentLabel(pathname);
   const search = searchTarget(pathname);
+  const avatar = resolveAdminAvatar(profile.name, profile.avatarUrl);
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
   useDialogA11y(mobileOpen, panelRef, closeRef, closeMobile);
@@ -128,13 +130,20 @@ export function AdminNavbar({ profile }: { profile: AdminProfile }) {
               aria-label={`Open ${profile.name}'s settings`}
               title={profile.name}
             >
-              <Image
-                src="/images/andika-profile.png"
-                alt=""
-                width={32}
-                height={32}
-                className="size-8 rounded-full object-cover"
-              />
+              {avatar.kind === "image" ? (
+                <Image
+                  src={avatar.src}
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="size-8 rounded-full object-cover"
+                />
+              ) : (
+                <span className="grid size-8 place-items-center rounded-full bg-foreground font-space text-[10px] font-bold text-background">
+                  {avatar.text}
+                </span>
+              )}
             </Link>
           </div>
         </div>
