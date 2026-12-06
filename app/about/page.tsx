@@ -35,7 +35,7 @@ export default async function AboutPage() {
       <main className="bg-background px-[5.5vw] pb-20 pt-16 text-foreground">
         <div className="about-entrance mx-auto w-full space-y-16">
           <section>
-            <div className="mb-6 flex flex-wrap gap-1.5">
+            <div className="mb-6 flex flex-wrap items-center gap-1.5">
               <span className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}>01 // BEHIND THE CODE</span>
               <span className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}>PROFILE VERIFIED // DISCIPLINE: DEV ARCHITECT</span>
             </div>

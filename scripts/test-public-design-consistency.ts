@@ -63,7 +63,7 @@ function main(): void {
   assert.match(achievements, /fontSize:\s*"clamp\(/, "achievements hero must use responsive heading size");
   assert.match(achievements, /<section className="grid grid-cols-1 gap-6 border-b-2 border-\[#1b1b1b\] pb-10 lg:grid-cols-12">/, "achievements hero grid must stay one column on mobile");
   assert.match(achievements, /<div className="flex min-w-0 flex-col gap-12/, "achievements hero column must allow mobile shrinking");
-  assert.match(achievements, /<div className="flex min-w-0 flex-wrap gap-1\.5"/, "achievements hero badges must wrap inside mobile width");
+  assert.match(achievements, /<div className="flex min-w-0 flex-wrap items-center gap-1\.5"/, "achievements hero badges must wrap inside mobile width");
   assert.match(achievements, /min-w-0 break-words border-2 border-\[#1b1b1b\] bg-\[#fffdf7\] px-2\.5 py-1\.5 shadow-\[2px_2px_0_#1b1b1b\]/, "achievement archive badge must shrink and wrap");
   assert.doesNotMatch(achievements, /fontSize:\s*"64px"/, "achievements hero must not use fixed mobile-breaking size");
   assert.match(achievements, /fontSize:\s*"36px"[\s\S]*?lineHeight:\s*"40px"/, "featured achievement title must use compact leading");

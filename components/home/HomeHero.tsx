@@ -9,7 +9,7 @@ export function HomeHero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="mx-auto grid w-full gap-10 border-b-2 border-[#1b1b1b] px-[5.5vw] pb-12 pt-24 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-8 lg:pb-16 lg:pt-32">
       <div className="hero-entrance">
-        <div className="mb-5 flex flex-wrap gap-2">
+        <div className="mb-5 flex flex-wrap items-center gap-2">
           <span className={`${mono} bg-[#1b1b1b] px-2 py-1 text-[#faf6ee]`}>00 // SOFTWARE ENGINEER</span>
           <span className={`${mono} border border-[#1b1b1b] bg-[#fffdf7] px-2 py-1`}>
             <span className="status-blink mr-1.5 inline-block h-1.5 w-1.5 bg-[#f16b5e]" aria-hidden="true" />

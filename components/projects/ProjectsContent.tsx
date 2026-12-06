@@ -97,7 +97,7 @@ export function ProjectsContent({ projects }: { projects: ProjectListItem[] }) {
         <section className="grid gap-6 border-b-2 border-[#1b1b1b] pb-10 lg:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-12 lg:col-span-7">
             <div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <span className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}>
                   {"03 // SELECTED WORK"}
                 </span>

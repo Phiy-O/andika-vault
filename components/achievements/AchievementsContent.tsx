@@ -123,7 +123,7 @@ export function AchievementsContent({ certificates }: { certificates: Certificat
           <section className="grid grid-cols-1 gap-6 border-b-2 border-[#1b1b1b] pb-10 lg:grid-cols-12">
             <div className="flex min-w-0 flex-col gap-12 lg:col-span-7">
               <div>
-                <div className="flex min-w-0 flex-wrap gap-1.5">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                   <span className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}>
                     {"02 // MILESTONES"}
                   </span>

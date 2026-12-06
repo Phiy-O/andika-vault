@@ -50,7 +50,7 @@ export default async function ContactPage() {
         <div className="contact-entrance mx-auto w-full px-[5.5vw] py-10">
           <section className="border-b-2 border-[#1b1b1b] pb-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className={`${mono} bg-[#1b1b1b] px-2 py-1 text-[#fcf9f8]`}>05 // GET IN TOUCH</span>
                 <span className={`${mono} border border-[#1b1b1b] bg-[#f6f3f2] px-2 py-1`}>
                   DISPATCH CHANNEL: ENCRYPTED // TLS 1.3 ACTIVE
