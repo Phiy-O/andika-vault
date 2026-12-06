@@ -27,7 +27,7 @@ export function ImageUploader({
   value: string;
   onChange: (url: string) => void;
   label?: string;
-  aspect?: "video" | "certificate";
+  aspect?: "video" | "certificate" | "square";
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -67,7 +67,11 @@ export function ImageUploader({
         <div>
           <div
             className={`relative border-2 border-line bg-admin-wash ${
-              aspect === "certificate" ? "aspect-[4/3]" : "aspect-video"
+              aspect === "square"
+                ? "aspect-square"
+                : aspect === "certificate"
+                  ? "aspect-[4/3]"
+                  : "aspect-video"
             }`}
           >
             <Image
