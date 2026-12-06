@@ -5,7 +5,6 @@ import { useSettings } from "@/components/admin/settings/hooks/useSettings";
 import { SectionCard } from "../ui/SectionCard";
 import { InputField, TextareaField, FormField } from "../ui/FormField";
 import { LexKitEditor } from "@/components/admin/LexKitEditor";
-import { ImageUploader } from "@/components/admin/ImageUploader";
 import { sanitizeContent } from "@/src/lib/sanitize";
 import {
   buildPillarItem,
@@ -301,19 +300,6 @@ export function AboutForm() {
 
   return (
     <SectionCard title="Profil / About" description="Konten yang tampil di halaman About.">
-      <FormField label="Foto Profil Admin" className="md:col-span-2">
-        <div className="max-w-44">
-          <ImageUploader
-            value={settings.adminAvatarUrl}
-            onChange={(url) => updateField("adminAvatarUrl", url)}
-            label="Upload foto profil"
-            aspect="square"
-          />
-        </div>
-        <p className="mt-2 max-w-xl text-sm text-muted">
-          Tampil di sidebar dan navbar admin. Kosongkan untuk memakai inisial nama.
-        </p>
-      </FormField>
       <InputField label="Nama" htmlFor="aboutName" value={settings.aboutName} onChange={(e) => updateField("aboutName", e.target.value)} />
       <InputField label="Peran" htmlFor="aboutRole" value={settings.aboutRole} onChange={(e) => updateField("aboutRole", e.target.value)} />
       <InputField label="Lokasi" htmlFor="aboutLocation" value={settings.aboutLocation} onChange={(e) => updateField("aboutLocation", e.target.value)} />
