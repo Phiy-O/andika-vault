@@ -102,7 +102,7 @@ export function ProjectsContent({ projects }: { projects: ProjectListItem[] }) {
                   {"03 // SELECTED WORK"}
                 </span>
                 <span
-                  className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}
+                  className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-0.5 shadow-[2px_2px_0_#1b1b1b]`}
                 >
                   {"BUILD ARCHIVE // CONTINUOUS EVOLUTION"}
                 </span>

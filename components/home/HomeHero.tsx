@@ -11,7 +11,7 @@ export function HomeHero() {
       <div className="hero-entrance">
         <div className="mb-5 flex flex-wrap items-center gap-2">
           <span className={`${mono} bg-[#1b1b1b] px-2 py-1 text-[#faf6ee]`}>00 // SOFTWARE ENGINEER</span>
-          <span className={`${mono} border border-[#1b1b1b] bg-[#fffdf7] px-2 py-1`}>
+          <span className={`${mono} border border-[#1b1b1b] bg-[#fffdf7] px-2 py-[3px]`}>
             <span className="status-blink mr-1.5 inline-block h-1.5 w-1.5 bg-[#f16b5e]" aria-hidden="true" />
             AVAILABLE FOR GOOD WORK
           </span>

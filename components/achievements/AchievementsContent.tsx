@@ -128,7 +128,7 @@ export function AchievementsContent({ certificates }: { certificates: Certificat
                     {"02 // MILESTONES"}
                   </span>
                   <span
-                    className={`${mono} min-w-0 break-words border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}
+                    className={`${mono} min-w-0 break-words border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-0.5 shadow-[2px_2px_0_#1b1b1b]`}
                   >
                     {"VERIFIED ARCHIVE // CONTINUOUS EVOLUTION"}
                   </span>
