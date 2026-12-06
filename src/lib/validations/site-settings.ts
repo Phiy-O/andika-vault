@@ -26,6 +26,7 @@ export const siteSettingsSchema = z.object({
   // Resume / CV
   resumeUrl: safeUrlString,
   // About
+  adminAvatarUrl: safeUrlString,
   aboutName: z.string().min(1),
   aboutRole: z.string().min(1),
   aboutLocation: z.string().min(1),
@@ -60,6 +61,7 @@ const timeline = JSON.stringify([
 
 export const SITE_SETTINGS_DEFAULTS: SiteSettings = {
   email: "andikapiyo12@gmail.com",
+  adminAvatarUrl: "/images/andika-profile.png",
   linkedinUrl: "https://linkedin.com",
   githubUrl: "https://github.com",
   instagramUrl: "https://instagram.com",
