@@ -12,6 +12,7 @@ export default async function AdminLayout({
   const profile = {
     name: settings?.aboutName?.trim() || "Studio Admin",
     role: settings?.aboutRole?.trim() || "Content Manager",
+    avatarUrl: settings?.adminAvatarUrl?.trim() ?? "",
   };
 
   return (
