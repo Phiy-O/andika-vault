@@ -13,7 +13,10 @@ assert.match(classes, /after:border-\[#f16b5e\]/, "navbar rectangle must use cor
 assert.match(classes, /after:pointer-events-none/, "navbar pseudo-element must not intercept clicks");
 assert.match(classes, /hover:after:opacity-100/, "navbar rectangle must reveal on hover");
 assert.match(classes, /focus-visible:after:opacity-100/, "navbar rectangle must reveal on keyboard focus");
-assert.match(classes, /after:shadow-\[3px_3px_0_#1b1b1b\]/, "navbar rectangle must have game-menu offset shadow");
+assert.match(classes, /after:transition-opacity/, "navbar outline must fade smoothly");
+assert.match(classes, /after:duration-300/, "navbar outline must use the shared motion duration");
+assert.doesNotMatch(classes, /after:shadow-/, "navbar outline must stay flat with no offset shadow");
+assert.doesNotMatch(classes, /after:scale-/, "navbar outline must not scale on hover");
 assert.doesNotMatch(classes, /(?:^|\s)px-2(?:\s|$)/, "navbar links must preserve existing horizontal dimensions");
 assert.match(classes, /focus-visible:!outline-none/, "navbar links must avoid duplicate focus outline");
 assert.doesNotMatch(classes, /after:bg-\[#f16b5e\]/, "navbar must not use underline background treatment");
