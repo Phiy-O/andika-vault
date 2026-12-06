@@ -160,7 +160,7 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
                 <span
                   className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}
                 >
-                  {"03 // WRITING ARCHIVE"}
+                  {"04 // WRITING ARCHIVE"}
                 </span>
                 <span
                   className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}

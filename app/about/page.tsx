@@ -18,6 +18,8 @@ export const metadata = {
   description: "Learn about Andika's approach to building useful digital products.",
 };
 
+const mono = "font-mono text-[10px] font-bold uppercase tracking-[.1em]";
+
 function SectionHeader({ index, label, note, color = "#f16b5e" }: { index: string; label: string; note: string; color?: string }) {
   return <div className="mb-6 flex items-center justify-between border-b-2 border-foreground pb-3 max-md:items-start max-md:gap-4"><div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[.08em]"><span className="h-3 w-3 border-2 border-foreground" style={{ backgroundColor: color }} />{`${index} // ${label}`}</div><span className="font-mono text-[9px] uppercase tracking-[.1em] text-muted max-md:text-right">[ {note} ]</span></div>;
 }
@@ -33,10 +35,13 @@ export default async function AboutPage() {
       <main className="bg-background px-[5.5vw] pb-20 pt-16 text-foreground">
         <div className="about-entrance mx-auto w-full space-y-16">
           <section>
-            <SectionHeader index="01" label="Behind the code" note="Profile verified // discipline: dev architect" />
+            <div className="mb-6 flex flex-wrap gap-1.5">
+              <span className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}>01 // BEHIND THE CODE</span>
+              <span className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}>PROFILE VERIFIED // DISCIPLINE: DEV ARCHITECT</span>
+            </div>
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-7">
-                <h1 className="max-w-3xl text-[clamp(42px,5vw,68px)] font-black font-display leading-[.94] tracking-[-.06em]">IDEAS WORTH<br />THINKING ABOUT.</h1>
+                <h1 className="max-w-3xl text-[clamp(42px,5vw,68px)] font-medium font-display leading-[.94] tracking-[-.06em]">IDEAS WORTH<br />THINKING ABOUT.</h1>
                 <p className="max-w-2xl text-lg font-semibold leading-[1.3] text-[#a9362e]">Curious about how things work. Even more curious about how to make them better.</p>
                 <div className="max-w-2xl text-base leading-[1.65] [&>p]:mb-3 [&>p:last-child]:mb-0" dangerouslySetInnerHTML={{ __html: resolveAboutIntroHtml(content.aboutIntro) }} />
                 <div className="border-2 border-foreground bg-surface p-5 shadow-[3px_3px_0_var(--foreground)]">

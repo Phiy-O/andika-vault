@@ -99,7 +99,7 @@ export function ProjectsContent({ projects }: { projects: ProjectListItem[] }) {
             <div>
               <div className="flex flex-wrap gap-1.5">
                 <span className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}>
-                  {"04 // SELECTED WORK"}
+                  {"03 // SELECTED WORK"}
                 </span>
                 <span
                   className={`${mono} border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}

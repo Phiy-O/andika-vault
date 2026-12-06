@@ -16,7 +16,7 @@ export function HomeHero() {
             AVAILABLE FOR GOOD WORK
           </span>
         </div>
-        <h1 id="hero-title" className="max-w-[680px] font-display text-5xl font-black uppercase leading-[.9] tracking-[-.06em] sm:text-7xl">
+        <h1 id="hero-title" className="max-w-[680px] font-display text-5xl font-medium uppercase leading-[.9] tracking-[-.06em] sm:text-7xl">
           I BELIEVE IN IDEAS<br />WORTH <span className="hero-headline-mark inline-block border-2 border-[#1b1b1b] bg-[#f16b5e] px-2 py-1 shadow-[4px_4px_0_#1b1b1b]">THINKING ABOUT.</span>
         </h1>
         <p className="mt-6 max-w-xl text-base leading-7 text-[#58413f] sm:text-lg">I&apos;m a software developer who enjoys turning ideas into useful applications, reliable systems, and practical technical experiments.</p>

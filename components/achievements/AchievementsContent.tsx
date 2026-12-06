@@ -125,7 +125,7 @@ export function AchievementsContent({ certificates }: { certificates: Certificat
               <div>
                 <div className="flex min-w-0 flex-wrap gap-1.5">
                   <span className={`${mono} bg-[#1b1b1b] px-2.5 py-1 text-[#faf6ee]`}>
-                    {"05 // MILESTONES"}
+                    {"02 // MILESTONES"}
                   </span>
                   <span
                     className={`${mono} min-w-0 break-words border-2 border-[#1b1b1b] bg-[#fffdf7] px-2.5 py-1.5 shadow-[2px_2px_0_#1b1b1b]`}
