@@ -89,7 +89,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <Link className="items-center bg-[#e76f51] border border-foreground rounded-none text-foreground shadow-[3px_3px_0_var(--foreground)] inline-flex text-sm font-semibold gap-2 py-[11px] px-6 transition-[background-color,box-shadow] duration-300 ease-out hover:bg-[#dd6446] hover:shadow-[4px_4px_0_var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground max-md:order-3 max-md:py-2 max-md:px-4 max-md:text-[10px]" href="/contact" onClick={closeMenu}>
+        <Link className="items-center bg-[#e76f51] border border-foreground rounded-none text-foreground shadow-[3px_3px_0_var(--foreground)] inline-flex text-sm font-semibold gap-2 py-[11px] px-6 transition-all duration-200 hover:brightness-[1.05] hover:shadow-[0_0_16px_rgba(255,255,255,.25)] hover:text-[#ebebeb] hover:-translate-y-0.5 max-md:order-3 max-md:py-2 max-md:px-4 max-md:text-[10px]" href="/contact" onClick={closeMenu}>
           Let&apos;s Collaborate
           <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
