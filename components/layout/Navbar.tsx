@@ -15,7 +15,7 @@ const navigationItems = [
   { label: "Contact", href: "/contact" },
 ];
 
-const navLinkClasses = "relative py-[5px] font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[#58413f] transition-colors duration-300 ease-out after:pointer-events-none after:absolute after:-inset-x-2 after:inset-y-[-6px] after:border-2 after:border-[#f16b5e] after:opacity-0 after:transition-opacity after:duration-300 after:ease-out after:content-[''] hover:text-[#1b1b1b] hover:after:opacity-100 focus-visible:!outline-none focus-visible:text-[#1b1b1b] focus-visible:after:opacity-100 max-md:py-[14px]";
+const navLinkClasses = "relative isolate py-[5px] font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[#58413f] transition-colors duration-300 ease-out after:pointer-events-none after:absolute after:-inset-x-2 after:inset-y-[-6px] after:-z-10 after:border-2 after:border-[#f16b5e] after:bg-[#f16b5e] after:opacity-0 after:transition-opacity after:duration-300 after:ease-out after:content-[''] hover:text-[#1b1b1b] hover:after:opacity-100 focus-visible:!outline-none focus-visible:text-[#1b1b1b] focus-visible:after:opacity-100 max-md:py-[14px]";
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

@@ -19,6 +19,9 @@ assert.doesNotMatch(classes, /after:shadow-/, "navbar outline must stay flat wit
 assert.doesNotMatch(classes, /after:scale-/, "navbar outline must not scale on hover");
 assert.doesNotMatch(classes, /(?:^|\s)px-2(?:\s|$)/, "navbar links must preserve existing horizontal dimensions");
 assert.match(classes, /focus-visible:!outline-none/, "navbar links must avoid duplicate focus outline");
-assert.doesNotMatch(classes, /after:bg-\[#f16b5e\]/, "navbar must not use underline background treatment");
+assert.match(classes, /after:bg-\[#f16b5e\]/, "navbar hover state must fill with the coral accent");
+assert.match(classes, /after:-z-10/, "navbar fill must sit behind the link label so text stays readable");
+assert.match(classes, /hover:text-\[#1b1b1b\]/, "navbar label must switch to dark ink on the coral fill");
+assert.match(classes, /isolate/, "navbar link must isolate its stacking context for the fill layer");
 
 console.log("navbar hover tests passed");
