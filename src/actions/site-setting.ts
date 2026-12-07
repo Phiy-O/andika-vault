@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { siteSettingService } from "@/src/services";
 import { siteSettingsSchema } from "@/src/lib/validations/site-settings";
 import type { SiteSettings } from "@/src/lib/validations/site-settings";
@@ -27,6 +28,10 @@ export async function updateSiteSettings(
     const parsed = siteSettingsSchema.parse(input);
     const settings = await siteSettingService.update(parsed);
     revalidatePublicContent();
+    // The admin layout reads the profile (name, role, avatar) from the
+    // database, so its cached RSC payload must be refreshed as well. Without
+    // this the sidebar/navbar keep the profile from the last build/deploy.
+    revalidatePath("/admin", "layout");
     return { data: settings };
   } catch (e) {
     // The client only receives a safe fallback, so the real cause has to be

@@ -12,13 +12,19 @@ assert.match(page, /isLoading/, "settings form must wait for the saved settings"
 assert.match(page, /SettingsWorkspace/, "settings form must render after loading");
 assert.match(page, /role="status"/, "settings loading state must be announced");
 
-// A failed save must be visible in server logs, and transient pooler errors
-// (Supabase) must be retried instead of failing the whole save.
+// The admin layout reads the profile from the database and admin routes are
+// statically cached, so saving settings must revalidate the admin layout or
+// the sidebar/navbar keep the profile from the last build.
 const action = read("src/actions/site-setting.ts");
 assert.match(
   action,
   /console\.error\(/,
   "failed settings saves must log the real cause on the server"
+);
+assert.match(
+  action,
+  /revalidatePath\("\/admin", "layout"\)/,
+  "saving settings must revalidate the admin layout"
 );
 
 const service = read("src/services/site-setting.ts");
@@ -28,14 +34,10 @@ assert.match(
   "settings writes must retry transient pooler failures"
 );
 
-// The admin layout reads the profile from the database. If the route is
-// prerendered at build time the sidebar/navbar keep the build-time profile
-// even after settings are saved.
-const adminLayout = read("app/admin/layout.tsx");
-assert.match(
-  adminLayout,
-  /export const dynamic = "force-dynamic"/,
-  "admin routes must render per request so the profile stays fresh"
-);
+// A failed admin render must keep the workspace shell instead of blanking it.
+const adminError = read("app/admin/error.tsx");
+assert.match(adminError, /"use client"/, "admin error boundary must be a client component");
+assert.match(adminError, /role="alert"/, "admin error boundary must announce the failure");
+assert.match(adminError, /retry/, "admin error boundary must offer a retry action");
 
 console.log("settings save tests passed");

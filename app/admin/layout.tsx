@@ -3,11 +3,6 @@ import { AdminNavbar } from "@/components/admin/AdminNavbar";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { getSiteSettings } from "@/src/actions/site-setting";
 
-// Admin pages are private and must show the current profile settings. Without
-// this they are prerendered at build time and the sidebar/navbar keep the
-// profile captured during the build, even after settings are saved.
-export const dynamic = "force-dynamic";
-
 export default async function AdminLayout({
   children,
 }: {
