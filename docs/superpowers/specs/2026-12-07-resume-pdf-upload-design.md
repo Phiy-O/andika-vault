@@ -32,7 +32,7 @@ Replace manual resume URL editing with PDF upload through existing signed Cloudi
 ## Design
 `ResumeCVForm` uses the existing client upload helper with a PDF-only file picker. On successful upload, it writes the Cloudinary URL into `resumeUrl` through existing settings state. A remove control clears `resumeUrl`; settings save remains the persistence boundary. The form shows current file state, upload progress, validation errors, and remove action.
 
-Public resume consumers receive `resumeUrl` only when non-empty. Resume CTA renders as a link when present, otherwise a non-interactive unavailable state. A shared public notice renders in the public shell corner when settings contain no resume URL. Notice copy starts with `Sorry, resume hasn't been added yet.`
+Public resume consumers always render the resume CTA. When a PDF exists, the CTA is a link. When no PDF exists, it is a button. Pressing that button shows a corner notice starting with `Sorry, resume hasn't been added yet.` The notice is not shown permanently on page load and auto-dismisses.
 
 Cloudinary cleanup continues treating site-setting URLs as references. Empty setting values are not references, so removed assets become eligible for existing cleanup behavior.
 

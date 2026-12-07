@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Quote } from "lucide-react";
 import { PublicShell } from "../../components/layout/PublicShell";
 import { AboutSkills } from "../../components/about/AboutSkills";
+import { ResumeCta } from "../../components/about/ResumeCta";
 import { AboutPillars } from "../../components/about/AboutPillars";
 import { AboutTimeline } from "../../components/about/AboutTimeline";
 import { skillService } from "@/src/services";
@@ -10,7 +10,6 @@ import { getSiteSettings } from "@/src/actions/site-setting";
 import { parseAboutContent } from "@/src/lib/about-content";
 import { resolveAboutIntroHtml } from "@/src/lib/about-intro";
 import { SITE_SETTINGS_DEFAULTS } from "@/src/lib/validations/site-settings";
-import { isResumeAvailable } from "@/src/lib/resume";
 
 export const revalidate = 3600;
 
@@ -29,9 +28,6 @@ export default async function AboutPage() {
   const [skills, settings] = await Promise.all([skillService.getVisible(), getSiteSettings()]);
   const settingsData = settings.data ?? SITE_SETTINGS_DEFAULTS;
   const content = parseAboutContent(settingsData);
-  const resumeUrl = isResumeAvailable(settingsData.resumeUrl)
-    ? settingsData.resumeUrl
-    : null;
 
   return (
     <PublicShell>
@@ -68,7 +64,7 @@ export default async function AboutPage() {
 
           <section className="border-t-2 border-foreground pt-7"><SectionHeader index="05" label="A journey in progress" note="Milestones // continuous evolution" color="#73b8ff" /><h2 className="mb-7 text-4xl font-bold tracking-[-.04em]">A journey in progress.</h2><AboutTimeline timeline={content.timeline} /></section>
 
-          <section className="border-2 border-foreground bg-[#f16b5e] p-6 shadow-[4px_4px_0_var(--foreground)] md:flex md:items-center md:justify-between"><div><p className="font-mono text-[10px] uppercase">Ready to build // collaborate</p><h2 className="mt-2 text-3xl font-bold tracking-[-.04em]">Know me a little better.</h2></div>{resumeUrl ? <Link href={resumeUrl} target="_blank" className="secondary-cta mt-5 inline-block border-2 border-foreground bg-background px-4 py-3 font-mono text-[10px] font-bold uppercase shadow-[3px_3px_0_var(--foreground)] md:mt-0">View resume ↗</Link> : <span className="mt-5 inline-block border-2 border-foreground bg-background/60 px-4 py-3 font-mono text-[10px] font-bold uppercase md:mt-0">Resume unavailable</span>}</section>
+          <section className="border-2 border-foreground bg-[#f16b5e] p-6 shadow-[4px_4px_0_var(--foreground)] md:flex md:items-center md:justify-between"><div><p className="font-mono text-[10px] uppercase">Ready to build // collaborate</p><h2 className="mt-2 text-3xl font-bold tracking-[-.04em]">Know me a little better.</h2></div><ResumeCta resumeUrl={settingsData.resumeUrl} className="secondary-cta mt-5 inline-block border-2 border-foreground bg-background px-4 py-3 font-mono text-[10px] font-bold uppercase shadow-[3px_3px_0_var(--foreground)] md:mt-0" /></section>
         </div>
       </main>
     </PublicShell>

@@ -127,40 +127,34 @@ git add components/admin/settings/forms/ResumeCVForm.tsx src/lib/validations/sit
 git commit -m "feat: manage resume PDF from settings"
 ```
 
-### Task 3: Add missing-resume public notice and remove dummy fallback
+### Task 3: Add click-triggered missing-resume notice and remove dummy fallback
 
 **Files:**
-- Create: `components/layout/ResumeUnavailableNotice.tsx`
-- Modify: `components/layout/PublicShell.tsx`
-- Modify: `app/page.tsx`
+- Create: `components/about/ResumeCta.tsx`
 - Modify: `app/about/page.tsx`
 - Create or modify: `scripts/test-resume-upload.ts`
 
 **Interfaces:**
 - Consumes: `resumeUrl: string | null | undefined`.
-- Produces: `ResumeUnavailableNotice({ resumeUrl }: { resumeUrl: string | null | undefined })`, rendering nothing for a non-empty URL and a fixed accessible corner notice for an empty URL.
+- Produces: `ResumeCta({ resumeUrl, className })`, rendering a link when a resume exists and a button that reveals a fixed accessible corner notice when it does not.
 
 - [ ] **Step 1: Write failing public wiring checks**
 
 Assert that:
-- `ResumeUnavailableNotice` copy contains exact prefix `Sorry, resume hasn't been added yet.`.
+- `ResumeCta` copy contains exact prefix `Sorry, resume hasn't been added yet.`.
 - notice has `role="status"` or equivalent accessible status semantics and does not block page controls.
-- `PublicShell` accepts or loads resume state and renders notice.
-- homepage passes its already-loaded settings state to the notice.
-- `app/about/page.tsx` no longer contains `/resume/dummy-resume.pdf` and does not create a fallback URL.
-- About CTA renders an unavailable non-link state when `resumeUrl` is empty.
+- the missing-resume notice is not permanently visible on load and appears from a button click.
+- `app/about/page.tsx` no longer contains `/resume/dummy-resume.pdf` and uses `ResumeCta`.
 
 - [ ] **Step 2: Run focused checks to verify failure**
 
 Run: `pnpm exec tsx scripts/test-resume-upload.ts`
 
-Expected: FAIL because no shared notice exists and About still uses dummy fallback.
+Expected: FAIL because no interactive resume component exists and About still uses dummy fallback.
 
 - [ ] **Step 3: Implement public behavior**
 
-Create a small server component with fixed corner placement, high contrast, responsive width, and `role="status"`. Use exact copy beginning `Sorry, resume hasn't been added yet.` and include concise follow-up text.
-
-Make `PublicShell` load site settings and render the notice for all pages using it. Keep `app/page.tsx` efficient by rendering the notice from its existing `settings.data?.resumeUrl` instead of adding a duplicate settings read. Remove the About fallback and render its resume CTA only when URL exists; otherwise render a non-interactive unavailable state with equivalent visual hierarchy.
+Create a small client component that renders an anchor for an available resume and a button for a missing one. The missing-resume button toggles a fixed corner notice with exact copy beginning `Sorry, resume hasn't been added yet.`, `role="status"`, auto-dismiss, and a manual dismiss control. Keep the button visible and keyboard accessible. Remove the About fallback and render `ResumeCta` unconditionally.
 
 - [ ] **Step 4: Run focused checks to verify pass**
 
