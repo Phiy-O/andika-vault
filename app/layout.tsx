@@ -8,9 +8,10 @@ import {
   Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import AuthProvider from "@/components/SessionProvider";
 import { ToastProvider } from "@/components/ui/Toast";
-import { getSiteSettings } from "@/src/actions/site-setting";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -89,6 +90,8 @@ export default async function RootLayout({
         <AuthProvider>
           <ToastProvider>{children}</ToastProvider>
         </AuthProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

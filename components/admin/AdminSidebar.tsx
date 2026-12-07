@@ -7,6 +7,7 @@ import { signOut } from "next-auth/react";
 import { adminInitials, resolveAdminAvatar } from "@/src/lib/admin-avatar";
 import {
   Award,
+  BarChart3,
   ExternalLink,
   FileText,
   FolderKanban,
@@ -26,7 +27,10 @@ export type AdminProfile = {
 const groups = [
   {
     label: "Overview",
-    links: [{ label: "Overview", href: "/admin", icon: LayoutDashboard }],
+    links: [
+      { label: "Overview", href: "/admin", icon: LayoutDashboard },
+      { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+    ],
   },
   {
     label: "Content",
