@@ -169,7 +169,18 @@ git add components/layout/ResumeUnavailableNotice.tsx components/layout/PublicSh
 git commit -m "feat: show missing resume notice publicly"
 ```
 
-### Task 4: Verify full integration and cleanup compatibility
+### Task 4: Serve raw PDFs through a signed download route
+
+**Files:**
+- Create: `app/api/resume/route.ts`
+- Modify: `src/lib/resume.ts`
+- Modify: `src/lib/cloudinary.ts`
+- Modify: `components/about/ResumeCta.tsx`
+- Modify: `components/admin/settings/forms/ResumeCVForm.tsx`
+
+Cloudinary free accounts return `401 deny or ACL failure` for direct raw PDF delivery. `getResumeHref` maps raw Cloudinary PDFs to `/api/resume`; that route reads the configured resume and redirects to a one-hour signed `private_download_url`. Direct local or non-Cloudinary URLs pass through unchanged. Verified end to end: route returns 307, signed URL returns 200 with `application/pdf`.
+
+### Task 5: Verify full integration and cleanup compatibility
 
 **Files:**
 - Modify: `scripts/test-resume-upload.ts` only if verification assertions expose a regression.

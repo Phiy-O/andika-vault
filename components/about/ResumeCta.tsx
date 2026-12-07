@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isResumeAvailable } from "@/src/lib/resume";
+import { getResumeHref } from "@/src/lib/resume";
 
 const noticeClasses =
   "fixed bottom-5 left-5 z-40 flex max-w-[min(20rem,calc(100vw-7rem))] items-start gap-3 border-2 border-foreground bg-[#fff3cd] px-4 py-3 font-mono text-[10px] font-bold uppercase leading-[1.5] text-foreground shadow-[4px_4px_0_var(--foreground)] sm:bottom-6 sm:left-6";
@@ -14,6 +14,7 @@ export function ResumeCta({
   className: string;
 }) {
   const [showNotice, setShowNotice] = useState(false);
+  const href = getResumeHref(resumeUrl);
 
   useEffect(() => {
     if (!showNotice) return;
@@ -21,9 +22,9 @@ export function ResumeCta({
     return () => clearTimeout(timer);
   }, [showNotice]);
 
-  if (isResumeAvailable(resumeUrl)) {
+  if (href) {
     return (
-      <a href={resumeUrl} target="_blank" rel="noreferrer" className={className}>
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
         View resume ↗
       </a>
     );

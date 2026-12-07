@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useSettings } from "@/components/admin/settings/hooks/useSettings";
 import { uploadPdfFile } from "@/src/lib/upload-pdf";
-import { isResumeAvailable } from "@/src/lib/resume";
+import { getResumeHref, isResumeAvailable } from "@/src/lib/resume";
 import { SectionCard } from "../ui/SectionCard";
 
 export function ResumeCVForm() {
@@ -12,6 +12,7 @@ export function ResumeCVForm() {
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const hasResume = isResumeAvailable(settings.resumeUrl);
+  const resumeHref = getResumeHref(settings.resumeUrl);
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -48,7 +49,7 @@ export function ResumeCVForm() {
         {hasResume ? (
           <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-foreground bg-background p-3">
             <a
-              href={settings.resumeUrl}
+              href={resumeHref ?? settings.resumeUrl}
               target="_blank"
               rel="noreferrer"
               className="break-all text-sm font-semibold underline underline-offset-2"

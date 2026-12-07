@@ -37,6 +37,16 @@ export async function deleteCloudinaryAsset(publicId: string, resourceType: "ima
   }
 }
 
+// Signed download URL for raw PDF assets. Direct raw PDF delivery is blocked
+// on free Cloudinary accounts, but the authenticated download endpoint works.
+export function getResumeDownloadUrl(publicId: string) {
+  return cloudinary.utils.private_download_url(publicId, "pdf", {
+    resource_type: "raw",
+    type: "upload",
+    expires_at: Math.round(Date.now() / 1000) + 60 * 60,
+  });
+}
+
 export function resourceTypeFromUrl(url: string): "image" | "raw" {
   try {
     return new URL(url).pathname.includes("/raw/upload/") ? "raw" : "image";

@@ -36,6 +36,8 @@ Public resume consumers always render the resume CTA. When a PDF exists, the CTA
 
 Cloudinary cleanup continues treating site-setting URLs as references. Empty setting values are not references, so removed assets become eligible for existing cleanup behavior.
 
+Cloudinary free accounts block direct PDF delivery with a 401 ACL error. Cloudinary raw PDF links therefore resolve through `app/api/resume`, which reads the configured resume and redirects to a one-hour signed Cloudinary download URL. The route is public, like the resume itself, and only serves the configured asset.
+
 ## Verification
 Run focused resume/upload checks plus:
 - `pnpm exec tsc --noEmit`

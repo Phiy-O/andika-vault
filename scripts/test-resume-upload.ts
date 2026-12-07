@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { isResumeAvailable } from "../src/lib/resume";
+import { getResumeHref, isResumeAvailable } from "../src/lib/resume";
 import { isAcceptedPdf } from "../src/lib/upload-pdf";
 
 const root = process.cwd();
@@ -21,6 +21,8 @@ const resumeLib = fs.existsSync(path.join(root, "src/lib/resume.ts"))
   ? read("src/lib/resume.ts")
   : "";
 const cleanup = read("src/lib/cloudinary-cleanup.ts");
+const resumeRouteExists = fs.existsSync(path.join(root, "app/api/resume/route.ts"));
+const resumeRoute = resumeRouteExists ? read("app/api/resume/route.ts") : "";
 assert.match(uploadPdf, /application\/pdf/);
 assert.match(uploadPdf, /MAX_PDF_SIZE_MB\s*=\s*5/);
 assert.match(uploadPdf, /raw\/upload/);
@@ -41,7 +43,7 @@ assert.match(resumeLib, /dummy-resume\.pdf/);
 assert.match(resumeLib, /export function isResumeAvailable/);
 assert.match(resumeCta, /Sorry, resume (?:hasn't|hasn&apos;t) been added yet\./);
 assert.match(resumeCta, /role="status"/);
-assert.match(resumeCta, /isResumeAvailable/);
+assert.match(resumeCta, /getResumeHref/);
 assert.match(resumeCta, /onClick/);
 assert.match(resumeCta, /useState/);
 assert.doesNotMatch(publicShell, /ResumeUnavailableNotice|ResumeCta/);
@@ -54,6 +56,18 @@ assert.equal(isResumeAvailable(""), false);
 assert.equal(isResumeAvailable(null), false);
 assert.equal(isResumeAvailable("/resume/dummy-resume.pdf"), false);
 assert.equal(isResumeAvailable("https://res.cloudinary.com/demo/raw/upload/v1/andika-vault/cv.pdf"), true);
+assert.equal(getResumeHref(""), null);
+assert.equal(getResumeHref("/resume/dummy-resume.pdf"), null);
+assert.equal(getResumeHref("/resume/cv.pdf"), "/resume/cv.pdf");
+assert.equal(
+  getResumeHref("https://res.cloudinary.com/demo/raw/upload/v1/andika-vault/cv.pdf"),
+  "/api/resume"
+);
+assert.match(resumeRoute, /private_download_url|getResumeDownloadUrl/);
+assert.match(resumeRoute, /publicIdFromUrl/);
+assert.match(resumeRoute, /redirect/);
+assert.match(resumeRoute, /siteSettingService|siteSettingRepo/);
+assert.match(cloudinary, /private_download_url/);
 assert.equal(isAcceptedPdf(new File(["x"], "cv.pdf", { type: "application/pdf" })), true);
 assert.equal(isAcceptedPdf(new File(["x"], "cv.png", { type: "image/png" })), false);
 
