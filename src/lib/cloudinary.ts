@@ -26,10 +26,10 @@ export function getUploadSignature() {
 }
 
 // Delete an asset by its public_id. Returns true if deleted.
-export async function deleteCloudinaryAsset(publicId: string) {
+export async function deleteCloudinaryAsset(publicId: string, resourceType: "image" | "raw" = "image") {
   try {
     const result = await cloudinary.uploader.destroy(publicId, {
-      resource_type: "image",
+      resource_type: resourceType,
     });
     return result.result === "ok";
   } catch {
@@ -37,8 +37,15 @@ export async function deleteCloudinaryAsset(publicId: string) {
   }
 }
 
-// Extract public_id from a Cloudinary URL (https://res.cloudinary.com/.../image/upload/v123/andika-vault/abc.png)
-// Cloudinary public_ids never include the file extension.
+export function resourceTypeFromUrl(url: string): "image" | "raw" {
+  try {
+    return new URL(url).pathname.includes("/raw/upload/") ? "raw" : "image";
+  } catch {
+    return "image";
+  }
+}
+
+// Extract public_id from a Cloudinary image or raw URL.
 export function publicIdFromUrl(url: string): string | null {
   try {
     const parsed = new URL(url);
@@ -48,11 +55,10 @@ export function publicIdFromUrl(url: string): string | null {
     // (f_auto,q_auto, c_fill,w_300, ...) and version prefixes are irrelevant.
     const marker = `/${CLOUDINARY_FOLDER}/`;
     const index = parsed.pathname.indexOf(marker);
-    if (index === -1 || !parsed.pathname.includes("/image/upload/")) return null;
-    return (
-      `${CLOUDINARY_FOLDER}/` +
-      parsed.pathname.slice(index + marker.length).replace(/\.[a-z0-9]+$/i, "")
-    );
+    const resourceType = resourceTypeFromUrl(url);
+    if (index === -1 || (!parsed.pathname.includes("/image/upload/") && !parsed.pathname.includes("/raw/upload/"))) return null;
+    const publicId = parsed.pathname.slice(index + marker.length);
+    return `${CLOUDINARY_FOLDER}/${resourceType === "image" ? publicId.replace(/\.[a-z0-9]+$/i, "") : publicId}`;
   } catch {
     return null;
   }

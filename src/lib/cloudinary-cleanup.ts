@@ -4,6 +4,7 @@ import {
   deleteCloudinaryAsset,
   default as cloudinary,
   publicIdFromUrl,
+  resourceTypeFromUrl,
 } from "./cloudinary";
 import { collectSettingReferences } from "./cloudinary-references";
 
@@ -41,19 +42,21 @@ export async function cleanupOrphanCloudinaryImages(minAgeHours = 24) {
   settingRefs.urls.forEach(addUrl);
   bodies.push(...settingRefs.bodies);
 
-  const allResources: Array<{ public_id: string; created_at: string }> = [];
-  let nextCursor: string | undefined;
-  do {
-    const page = await cloudinary.api.resources({
-      type: "upload",
-      resource_type: "image",
-      prefix: `${CLOUDINARY_FOLDER}/`,
-      max_results: 500,
-      ...(nextCursor ? { next_cursor: nextCursor } : {}),
-    });
-    allResources.push(...(page.resources as Array<{ public_id: string; created_at: string }>));
-    nextCursor = page.next_cursor;
-  } while (nextCursor);
+  const allResources: Array<{ public_id: string; created_at: string; resource_type: "image" | "raw" }> = [];
+  for (const resourceType of ["image", "raw"] as const) {
+    let nextCursor: string | undefined;
+    do {
+      const page = await cloudinary.api.resources({
+        type: "upload",
+        resource_type: resourceType,
+        prefix: `${CLOUDINARY_FOLDER}/`,
+        max_results: 500,
+        ...(nextCursor ? { next_cursor: nextCursor } : {}),
+      });
+      allResources.push(...(page.resources as Array<{ public_id: string; created_at: string; resource_type: "image" | "raw" }>));
+      nextCursor = page.next_cursor;
+    } while (nextCursor);
+  }
 
   const cutoff = Date.now() - minAgeHours * 60 * 60 * 1000;
   let deleted = 0;
@@ -63,7 +66,7 @@ export async function cleanupOrphanCloudinaryImages(minAgeHours = 24) {
     const createdAt = Date.parse(resource.created_at as string);
     if (referenced.has(publicId) || bodies.some((body) => body.includes(publicId))) continue;
     if (Number.isFinite(createdAt) && createdAt > cutoff) continue;
-    if (await deleteCloudinaryAsset(publicId)) deleted++;
+    if (await deleteCloudinaryAsset(publicId, resource.resource_type)) deleted++;
   }
 
   return { scanned: allResources.length, deleted };
@@ -114,6 +117,6 @@ export async function cleanupCloudinaryImages(urls: string[]) {
     const publicId = publicIdFromUrl(url);
     if (!publicId || inUse.has(publicId)) continue;
     if (bodies.some((body) => body.includes(publicId) || body.includes(url))) continue;
-    await deleteCloudinaryAsset(publicId);
+    await deleteCloudinaryAsset(publicId, resourceTypeFromUrl(url));
   }
 }
