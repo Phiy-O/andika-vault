@@ -14,6 +14,7 @@ export async function getSiteSettings(): Promise<ActionResult<SiteSettings>> {
     const settings = await siteSettingService.get();
     return { data: settings };
   } catch (e) {
+    console.error("[site-setting] failed to load settings", e);
     return { error: actionError(e, "Failed to fetch settings") };
   }
 }
@@ -28,6 +29,9 @@ export async function updateSiteSettings(
     revalidatePublicContent();
     return { data: settings };
   } catch (e) {
+    // The client only receives a safe fallback, so the real cause has to be
+    // visible in server logs (connection limits, validation, revalidation).
+    console.error("[site-setting] failed to update settings", e);
     return { error: actionError(e, "Failed to update settings") };
   }
 }

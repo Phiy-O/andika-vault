@@ -97,7 +97,7 @@ export function ImageUploader({
               disabled={uploading}
               className={secondaryBtn}
             >
-              <RefreshCw size={14} /> Replace
+              <RefreshCw size={14} /> Edit
             </button>
             <button
               type="button"
