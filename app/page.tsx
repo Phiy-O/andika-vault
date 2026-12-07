@@ -1,6 +1,7 @@
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { WhatsAppFab } from "../components/layout/WhatsAppFab";
+import { ResumeUnavailableNotice } from "../components/layout/ResumeUnavailableNotice";
 import { HomeProjectsSection } from "../components/projects";
 import { HomeApproach, HomeCapabilities, HomeContactSection, HomeHero, HomeMilestones, HomeWriting } from "../components/home";
 import { skillService, blogPostService, projectService, certificateService } from "@/src/services";
@@ -30,6 +31,7 @@ export default async function Home() {
       <HomeContactSection email={settings?.data?.email} />
       <Footer />
       <WhatsAppFab />
+      <ResumeUnavailableNotice resumeUrl={settings.data?.resumeUrl} />
     </main>
   );
 }
