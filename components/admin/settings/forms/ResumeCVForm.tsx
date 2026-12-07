@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useSettings } from "@/components/admin/settings/hooks/useSettings";
 import { uploadPdfFile } from "@/src/lib/upload-pdf";
+import { isResumeAvailable } from "@/src/lib/resume";
 import { SectionCard } from "../ui/SectionCard";
 
 export function ResumeCVForm() {
@@ -10,6 +11,7 @@ export function ResumeCVForm() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const hasResume = isResumeAvailable(settings.resumeUrl);
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -38,11 +40,12 @@ export function ResumeCVForm() {
           id="resumePdf"
           type="file"
           accept="application/pdf"
+          aria-label="Upload resume PDF"
           className="sr-only"
           onChange={handleFileChange}
           disabled={isUploading}
         />
-        {settings.resumeUrl ? (
+        {hasResume ? (
           <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-foreground bg-background p-3">
             <a
               href={settings.resumeUrl}
@@ -75,7 +78,7 @@ export function ResumeCVForm() {
           disabled={isUploading}
           className="border-2 border-foreground bg-[#f16b5e] px-4 py-3 font-mono text-[10px] font-bold uppercase shadow-[3px_3px_0_var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isUploading ? "Uploading..." : settings.resumeUrl ? "Replace PDF" : "Upload PDF"}
+          {isUploading ? "Uploading..." : hasResume ? "Replace PDF" : "Upload PDF"}
         </button>
         {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
       </div>

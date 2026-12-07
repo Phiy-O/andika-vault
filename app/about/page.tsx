@@ -10,6 +10,7 @@ import { getSiteSettings } from "@/src/actions/site-setting";
 import { parseAboutContent } from "@/src/lib/about-content";
 import { resolveAboutIntroHtml } from "@/src/lib/about-intro";
 import { SITE_SETTINGS_DEFAULTS } from "@/src/lib/validations/site-settings";
+import { isResumeAvailable } from "@/src/lib/resume";
 
 export const revalidate = 3600;
 
@@ -28,7 +29,9 @@ export default async function AboutPage() {
   const [skills, settings] = await Promise.all([skillService.getVisible(), getSiteSettings()]);
   const settingsData = settings.data ?? SITE_SETTINGS_DEFAULTS;
   const content = parseAboutContent(settingsData);
-  const resumeUrl = settingsData.resumeUrl;
+  const resumeUrl = isResumeAvailable(settingsData.resumeUrl)
+    ? settingsData.resumeUrl
+    : null;
 
   return (
     <PublicShell>

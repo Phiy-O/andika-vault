@@ -70,7 +70,7 @@ export const SITE_SETTINGS_DEFAULTS: SiteSettings = {
   linkedinUrl: "https://linkedin.com",
   githubUrl: "https://github.com",
   instagramUrl: "https://instagram.com",
-  resumeUrl: "/resume/dummy-resume.pdf",
+  resumeUrl: "",
   aboutName: "Andika",
   aboutRole: "Software Engineer",
   aboutLocation: "Indonesia [UTC+7]",
