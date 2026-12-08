@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { z } from "zod";
 import { blogPostUpdateSchema } from "../src/lib/validations/blog-post";
 import { certificateUpdateSchema } from "../src/lib/validations/certificate";
+import { messageSchema } from "../src/lib/validations/message";
 import { projectUpdateSchema } from "../src/lib/validations/project";
 import { skillUpdateSchema } from "../src/lib/validations/skill";
 
@@ -48,6 +49,15 @@ function main(): void {
   const explicit = projectUpdateSchema.parse({ isVisible: false, sortOrder: 7 }) as Record<string, unknown>;
   assert.equal(explicit.isVisible, false);
   assert.equal(explicit.sortOrder, 7);
+
+  // The contact form sends FormData, where a checked checkbox is "on", not a
+  // boolean. The schema must accept that or every real submission is rejected.
+  const contact = { name: "A", email: "a@b.co", subject: "S", message: "M" };
+  assert.equal(messageSchema.safeParse({ ...contact, consent: "on" }).success, true);
+  assert.equal(messageSchema.safeParse({ ...contact, consent: "true" }).success, true);
+  assert.equal(messageSchema.safeParse({ ...contact, consent: true }).success, true);
+  assert.equal(messageSchema.safeParse({ ...contact, consent: false }).success, false);
+  assert.equal(messageSchema.safeParse({ ...contact }).success, false);
 
   console.log("validation tests passed");
 }
