@@ -14,7 +14,16 @@ assert.match(
   "SkillForm must reuse ImageUploader"
 );
 assert.match(skillForm, /<ImageUploader/, "SkillForm must render ImageUploader");
-assert.match(skillForm, /clearIcon|Remove icon|Hapus ikon/i, "SkillForm must allow removing the icon");
+assert.match(
+  skillForm,
+  /onChange=\{setIconSrc\}/,
+  "icon removal must go through the uploader"
+);
+assert.doesNotMatch(
+  skillForm,
+  /Hapus ikon/,
+  "SkillForm must not duplicate the uploader's remove control"
+);
 assert.doesNotMatch(
   skillForm,
   /ICON_OPTIONS|selectIcon/,

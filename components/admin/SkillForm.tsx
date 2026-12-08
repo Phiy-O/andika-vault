@@ -45,10 +45,6 @@ export function SkillForm({ skill }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  function clearIcon() {
-    setIconSrc("");
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
@@ -270,13 +266,6 @@ export function SkillForm({ skill }: Props) {
                 <code className="break-all font-jet text-[10px] text-muted">
                   {iconSrc}
                 </code>
-                <button
-                  type="button"
-                  onClick={clearIcon}
-                  className="border-2 border-line bg-surface px-3 py-1.5 font-jet text-[9px] font-bold uppercase tracking-[.08em] text-admin-alert hover:bg-admin-wash"
-                >
-                  Hapus ikon
-                </button>
               </>
             ) : (
               <p className="font-jet text-[9px] uppercase tracking-[.08em] text-muted">
