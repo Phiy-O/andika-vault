@@ -85,16 +85,61 @@ export function isTransientConnectionError(error: unknown): boolean {
   return false;
 }
 
+export type RetryOptions = {
+  maxAttempts?: number;
+  baseDelayMs?: number;
+  maxDelayMs?: number;
+};
+
+// A request cannot afford to hang for long, but a build can: it has no user
+// waiting and a failed deploy is worse than a slower one.
+export const READ_RETRY: Required<RetryOptions> = {
+  maxAttempts: 5,
+  baseDelayMs: 250,
+  maxDelayMs: 2000,
+};
+export const BUILD_READ_RETRY: Required<RetryOptions> = {
+  maxAttempts: 8,
+  baseDelayMs: 500,
+  maxDelayMs: 8000,
+};
+export const IDEMPOTENT_WRITE_RETRY: Required<RetryOptions> = {
+  maxAttempts: 3,
+  baseDelayMs: 250,
+  maxDelayMs: 1000,
+};
+
+// Only operations whose repetition reaches the same final state may be
+// retried. `create` can duplicate rows, and `update`/`delete` can surface a
+// "not found" on the retry even though the first attempt committed.
+const IDEMPOTENT_WRITE_OPERATIONS = new Set([
+  "upsert",
+  "updateMany",
+  "deleteMany",
+]);
+
+export function isIdempotentWriteOperation(operation: string): boolean {
+  return IDEMPOTENT_WRITE_OPERATIONS.has(operation);
+}
+
 /**
- * Retries read-only queries that fail because the database connection is
- * temporarily unavailable (for example a flaky DNS lookup, a pooler reset,
- * or exhausted connection slots during a parallel build).
- * Non-connection errors are rethrown immediately.
+ * Retries database operations that fail because the connection is temporarily
+ * unavailable (for example a flaky DNS lookup, a pooler reset, or a socket
+ * refusal during a parallel build). Non-connection errors are rethrown
+ * immediately.
+ *
+ * Accepts either a plain attempt count (legacy callers) or RetryOptions.
  */
 export async function withTransientRetry<T>(
   operation: () => Promise<T>,
-  maxAttempts = 4
+  options: RetryOptions | number = {}
 ): Promise<T> {
+  const normalized =
+    typeof options === "number" ? { maxAttempts: options } : options;
+  const maxAttempts = normalized.maxAttempts ?? READ_RETRY.maxAttempts;
+  const baseDelayMs = normalized.baseDelayMs ?? READ_RETRY.baseDelayMs;
+  const maxDelayMs = normalized.maxDelayMs ?? READ_RETRY.maxDelayMs;
+
   let lastError: unknown;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -107,7 +152,7 @@ export async function withTransientRetry<T>(
       }
       // Jittered exponential backoff so parallel build workers do not retry
       // in lockstep against an already saturated pooler.
-      const baseDelay = Math.min(200 * 2 ** (attempt - 1), 2000);
+      const baseDelay = Math.min(baseDelayMs * 2 ** (attempt - 1), maxDelayMs);
       const jitter = Math.floor(Math.random() * baseDelay * 0.25);
       await new Promise((resolve) => setTimeout(resolve, baseDelay + jitter));
     }

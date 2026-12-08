@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import {
+  BUILD_READ_RETRY,
+  IDEMPOTENT_WRITE_RETRY,
+  READ_RETRY,
+  isIdempotentWriteOperation,
   isTransientConnectionError,
   withTransientRetry,
 } from "../src/lib/prisma-retry";
@@ -108,6 +112,40 @@ async function main(): Promise<void> {
   }, 4);
   assert.equal(value, "ok");
   assert.equal(succeededAfter, 3);
+
+  // Retry policy is tunable: callers pass an options object instead of a bare
+  // attempt count. Tiny delays keep this test fast.
+  let attempts = 0;
+  await assert.rejects(
+    withTransientRetry(
+      async () => {
+        attempts += 1;
+        throw { code: "P1001" };
+      },
+      { maxAttempts: 6, baseDelayMs: 1, maxDelayMs: 2 }
+    )
+  );
+  assert.equal(attempts, 6);
+
+  // Builds can afford to wait out a longer outage than a request can.
+  assert.ok(
+    BUILD_READ_RETRY.maxAttempts > READ_RETRY.maxAttempts,
+    "build retries must outlast runtime retries"
+  );
+  assert.ok(
+    BUILD_READ_RETRY.maxDelayMs >= READ_RETRY.maxDelayMs,
+    "build backoff must not be shorter than runtime backoff"
+  );
+  assert.ok(IDEMPOTENT_WRITE_RETRY.maxAttempts >= 2);
+
+  // Only writes that reach the same final state when repeated may be retried.
+  assert.equal(isIdempotentWriteOperation("upsert"), true);
+  assert.equal(isIdempotentWriteOperation("updateMany"), true);
+  assert.equal(isIdempotentWriteOperation("deleteMany"), true);
+  assert.equal(isIdempotentWriteOperation("create"), false);
+  assert.equal(isIdempotentWriteOperation("createMany"), false);
+  assert.equal(isIdempotentWriteOperation("update"), false);
+  assert.equal(isIdempotentWriteOperation("delete"), false);
 
   console.log("prisma retry tests passed");
 }

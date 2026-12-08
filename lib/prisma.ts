@@ -1,6 +1,10 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import {
+  BUILD_READ_RETRY,
+  IDEMPOTENT_WRITE_RETRY,
+  READ_RETRY,
+  isIdempotentWriteOperation,
   isTransientConnectionError,
   withTransientRetry,
 } from "@/src/lib/prisma-retry";
@@ -58,29 +62,45 @@ type ExtendedPrisma = ReturnType<typeof extendPrisma>;
 
 const readCache = createReadCache();
 
+// Build workers can afford to wait out an outage; requests cannot.
+const readRetry =
+  process.env.NEXT_PHASE === "phase-production-build"
+    ? BUILD_READ_RETRY
+    : READ_RETRY;
+
 function extendPrisma(client: BasePrisma) {
   return client.$extends({
     query: {
       async $allOperations({ model, operation, args, query }) {
-        if (!READ_OPERATIONS.has(operation)) {
-          const result = await query(args);
-          // Mutations invalidate everything cached earlier in this process.
+        if (READ_OPERATIONS.has(operation)) {
+          const key = createReadCacheKey(operation, args, model);
+          return queryWithStaleFallback({
+            operation,
+            key,
+            cache: readCache,
+            isTransient: isTransientConnectionError,
+            run: () => withTransientRetry(() => query(args), readRetry),
+            onFallback: (failedOperation) =>
+              console.warn(
+                `[prisma] ${failedOperation} could not reach the database; serving the last known good result from this process.`
+              ),
+          });
+        }
+
+        // Idempotent writes can be safely replayed after a lost connection.
+        if (isIdempotentWriteOperation(operation)) {
+          const result = await withTransientRetry(
+            () => query(args),
+            IDEMPOTENT_WRITE_RETRY
+          );
           readCache.clear();
           return result;
         }
 
-        const key = createReadCacheKey(operation, args, model);
-        return queryWithStaleFallback({
-          operation,
-          key,
-          cache: readCache,
-          isTransient: isTransientConnectionError,
-          run: () => withTransientRetry(() => query(args)),
-          onFallback: (failedOperation) =>
-            console.warn(
-              `[prisma] ${failedOperation} could not reach the database; serving the last known good result from this process.`
-            ),
-        });
+        const result = await query(args);
+        // Mutations invalidate everything cached earlier in this process.
+        readCache.clear();
+        return result;
       },
     },
   });
