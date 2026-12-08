@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type {
+  AnalyticsDailyPoint,
   AnalyticsMetricRow,
   AnalyticsSummary,
 } from "@/src/services/vercel-analytics";
@@ -40,11 +41,8 @@ function formatGeneratedAt(value: string) {
 }
 
 export function AnalyticsDashboard({ data }: { data: AnalyticsSummary }) {
-  const maxDaily = Math.max(1, ...data.daily.map((point) => point.pageviews));
   const topPage = data.topPages[0]?.label ?? "No traffic yet";
   const topCountry = data.topCountries[0]?.label ?? "No data";
-  const firstDay = data.daily[0];
-  const lastDay = data.daily[data.daily.length - 1];
 
   return (
     <div className="space-y-6">
@@ -98,37 +96,11 @@ export function AnalyticsDashboard({ data }: { data: AnalyticsSummary }) {
             />
             <div className="p-4">
               {data.daily.length ? (
-                <>
-                  <div
-                    className="flex h-56 items-end gap-1.5 border-b-2 border-line pb-2"
-                    role="img"
-                    aria-label={`Page views per day from ${data.since} to ${data.until}`}
-                  >
-                    {data.daily.map((point) => (
-                      <div
-                        key={point.date}
-                        className="group relative flex h-full flex-1 items-end"
-                        title={`${formatDate(point.date)}: ${formatNumber(
-                          point.pageviews
-                        )} views`}
-                      >
-                        <div
-                          className="w-full border-2 border-foreground bg-purple transition-colors group-hover:bg-amber"
-                          style={{
-                            height: `${Math.max(
-                              4,
-                              (point.pageviews / maxDaily) * 100
-                            )}%`,
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-2 flex justify-between font-jet text-[8px] uppercase tracking-[.1em] text-muted">
-                    <span>{firstDay ? formatDate(firstDay.date) : data.since}</span>
-                    <span>{lastDay ? formatDate(lastDay.date) : data.until}</span>
-                  </div>
-                </>
+                <TrafficTrendChart
+                  daily={data.daily}
+                  since={data.since}
+                  until={data.until}
+                />
               ) : (
                 <EmptyState text="No page views in this range yet. Visit the live site and check back after the first production traffic." />
               )}
@@ -322,6 +294,143 @@ function EmptyState({ text }: { text: string }) {
         Queue zero state
       </p>
       <p className="mt-2 text-sm leading-[1.6] text-muted">{text}</p>
+    </div>
+  );
+}
+
+// The API only returns days that had traffic. Fill the gaps with zeros so a
+// quiet day shows as a dip instead of being silently skipped by the line.
+function zeroFillDays(
+  daily: AnalyticsDailyPoint[],
+  since: string,
+  until: string
+): AnalyticsDailyPoint[] {
+  const byDate = new Map(daily.map((point) => [point.date.slice(0, 10), point]));
+  const start = Date.parse(`${since}T00:00:00Z`);
+  const end = Date.parse(`${until}T00:00:00Z`);
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end) {
+    return daily;
+  }
+
+  const points: AnalyticsDailyPoint[] = [];
+  for (let time = start; time <= end; time += 86_400_000) {
+    const date = new Date(time).toISOString().slice(0, 10);
+    points.push(byDate.get(date) ?? { date, pageviews: 0, visitors: 0 });
+  }
+  return points;
+}
+
+function TrafficTrendChart({
+  daily,
+  since,
+  until,
+}: {
+  daily: AnalyticsDailyPoint[];
+  since: string;
+  until: string;
+}) {
+  const points = zeroFillDays(daily, since, until);
+  const max = Math.max(
+    1,
+    ...points.flatMap((point) => [point.pageviews, point.visitors])
+  );
+  const count = points.length;
+  // Percentage coordinates: the SVG stretches to the panel, the dots are HTML
+  // so they stay round at any width.
+  const x = (index: number) => (count > 1 ? (index / (count - 1)) * 100 : 50);
+  const y = (value: number) => 100 - (value / max) * 100;
+
+  const pageviewLine = points
+    .map((point, index) => `${x(index)},${y(point.pageviews)}`)
+    .join(" ");
+  const visitorLine = points
+    .map((point, index) => `${x(index)},${y(point.visitors)}`)
+    .join(" ");
+  const area = `M ${count > 1 ? 0 : 50},100 L ${pageviewLine
+    .split(" ")
+    .join(" L ")} L ${count > 1 ? 100 : 50},100 Z`;
+
+  const totalPageviews = points.reduce((sum, point) => sum + point.pageviews, 0);
+  const totalVisitors = points.reduce((sum, point) => sum + point.visitors, 0);
+
+  return (
+    <div>
+      <div
+        className="relative h-56 border-b-2 border-line"
+        role="img"
+        aria-label={`Traffic from ${since} to ${until}: ${formatNumber(
+          totalPageviews
+        )} page views and ${formatNumber(totalVisitors)} visitors`}
+      >
+        {[0, 50, 100].map((position) => (
+          <div
+            key={position}
+            aria-hidden="true"
+            className="absolute inset-x-0 border-t border-dashed border-line/60"
+            style={{ top: `${position}%` }}
+          />
+        ))}
+
+        <svg
+          className="absolute inset-0 h-full w-full overflow-visible"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d={area} className="fill-purple/15" />
+          <polyline
+            points={pageviewLine}
+            fill="none"
+            strokeWidth={2}
+            vectorEffect="non-scaling-stroke"
+            className="stroke-purple"
+          />
+          <polyline
+            points={visitorLine}
+            fill="none"
+            strokeWidth={1.5}
+            vectorEffect="non-scaling-stroke"
+            className="stroke-amber"
+          />
+        </svg>
+
+        {points.map((point, index) => (
+          <span
+            key={`views-${point.date}`}
+            className="absolute h-2 w-2 -translate-x-1/2 -translate-y-1/2 border border-foreground bg-purple"
+            style={{ left: `${x(index)}%`, top: `${y(point.pageviews)}%` }}
+            title={`${formatDate(point.date)}: ${formatNumber(
+              point.pageviews
+            )} views`}
+          />
+        ))}
+        {points.map((point, index) => (
+          <span
+            key={`visitors-${point.date}`}
+            className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 border border-foreground bg-amber"
+            style={{ left: `${x(index)}%`, top: `${y(point.visitors)}%` }}
+            title={`${formatDate(point.date)}: ${formatNumber(
+              point.visitors
+            )} visitors`}
+          />
+        ))}
+      </div>
+
+      <div className="mt-2 flex justify-between font-jet text-[8px] uppercase tracking-[.1em] text-muted">
+        <span>{formatDate(since)}</span>
+        <span>{formatDate(until)}</span>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-4 font-jet text-[8px] uppercase tracking-[.1em] text-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 border border-foreground bg-purple" aria-hidden="true" />
+          Page views
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-2 w-2 border border-foreground bg-amber" aria-hidden="true" />
+          Visitors
+        </span>
+      </div>
     </div>
   );
 }
