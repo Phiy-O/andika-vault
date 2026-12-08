@@ -10,12 +10,13 @@ import { collectSettingReferences } from "./cloudinary-references";
 
 // Delete old Cloudinary uploads that are no longer referenced by ANY entity.
 export async function cleanupOrphanCloudinaryImages(minAgeHours = 24) {
-  const [posts, projects, certificates, settings] = await Promise.all([
+  const [posts, projects, certificates, skills, settings] = await Promise.all([
     prisma.blogPost.findMany({ select: { thumbnail: true, body: true } }),
     prisma.project.findMany({
       select: { thumbnail: true, screenshots: true, body: true },
     }),
     prisma.certificate.findMany({ select: { image: true, description: true } }),
+    prisma.skill.findMany({ select: { iconSrc: true } }),
     prisma.siteSetting.findMany({ select: { value: true } }),
   ]);
 
@@ -38,6 +39,7 @@ export async function cleanupOrphanCloudinaryImages(minAgeHours = 24) {
     addUrl(certificate.image);
     bodies.push(certificate.description);
   }
+  for (const skill of skills) addUrl(skill.iconSrc);
   const settingRefs = collectSettingReferences(settings);
   settingRefs.urls.forEach(addUrl);
   bodies.push(...settingRefs.bodies);
@@ -81,12 +83,13 @@ export async function cleanupCloudinaryImages(urls: string[]) {
   );
   if (!candidates.length) return;
 
-  const [posts, projects, certificates, settings] = await Promise.all([
+  const [posts, projects, certificates, skills, settings] = await Promise.all([
     prisma.blogPost.findMany({ select: { thumbnail: true, body: true } }),
     prisma.project.findMany({
       select: { thumbnail: true, screenshots: true, body: true },
     }),
     prisma.certificate.findMany({ select: { image: true, description: true } }),
+    prisma.skill.findMany({ select: { iconSrc: true } }),
     prisma.siteSetting.findMany({ select: { value: true } }),
   ]);
 
@@ -109,6 +112,7 @@ export async function cleanupCloudinaryImages(urls: string[]) {
     addReference(c.image);
     if (c.description) bodies.push(c.description);
   }
+  for (const skill of skills) addReference(skill.iconSrc);
   const settingRefs = collectSettingReferences(settings);
   settingRefs.urls.forEach(addReference);
   bodies.push(...settingRefs.bodies);

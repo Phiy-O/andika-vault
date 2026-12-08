@@ -15,6 +15,7 @@ import { EditorRail, EditorPanel } from "@/components/admin/editor/EditorRail";
 import { EditorPreview } from "@/components/admin/editor/EditorPreview";
 import { EditorField, EditorSelect, editorInputClass } from "@/components/admin/editor/EditorField";
 import { EditorToggle } from "@/components/admin/editor/EditorToggle";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import {
   useEditorDirty,
   useUnsavedGuard,
@@ -65,9 +66,22 @@ export function SkillForm({ skill }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
+  const isCustomIcon =
+    iconSrc.length > 0 && !iconSrc.startsWith("/icons/skills/");
+
   function selectIcon(key: string) {
     setIconKey(key);
     setIconSrc(`/icons/skills/${key}.svg`);
+  }
+
+  function setCustomIcon(url: string) {
+    setIconKey("");
+    setIconSrc(url);
+  }
+
+  function clearIcon() {
+    setIconKey("");
+    setIconSrc("");
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -266,7 +280,7 @@ export function SkillForm({ skill }: Props) {
         </div>
       </EditorSection>
 
-      <EditorSection index="02" title="Icon" meta="Select an icon">
+      <EditorSection index="02" title="Icon" meta="Preset or custom">
         <EditorField label="Icon" required>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
             {ICON_OPTIONS.map((key) => (
@@ -299,23 +313,48 @@ export function SkillForm({ skill }: Props) {
               </button>
             ))}
           </div>
-          {iconSrc ? (
-            <div className="mt-3 flex items-center gap-2 font-jet text-[10px] text-muted">
-              <Image
-                src={iconSrc}
-                alt=""
-                width={18}
-                height={18}
-                className="h-4.5 w-4.5"
-                unoptimized
-              />
-              <code className="break-all">{iconSrc}</code>
-            </div>
-          ) : (
-            <p className="mt-2 font-jet text-[9px] uppercase tracking-[.08em] text-muted">
-              Select an icon for this skill.
+          <div className="mt-4 border-t-2 border-dashed border-line pt-4">
+            <p className="mb-3 font-jet text-[9px] font-bold uppercase tracking-[.08em] text-muted">
+              Or upload your own icon
             </p>
-          )}
+            <div className="max-w-44">
+              <ImageUploader
+                value={isCustomIcon ? iconSrc : ""}
+                onChange={setCustomIcon}
+                label="Upload icon"
+                aspect="square"
+              />
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            {iconSrc ? (
+              <>
+                <Image
+                  src={iconSrc}
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4.5 w-4.5"
+                  unoptimized
+                />
+                <code className="break-all font-jet text-[10px] text-muted">
+                  {iconSrc}
+                </code>
+                <button
+                  type="button"
+                  onClick={clearIcon}
+                  className="border-2 border-line bg-surface px-3 py-1.5 font-jet text-[9px] font-bold uppercase tracking-[.08em] text-admin-alert hover:bg-admin-wash"
+                >
+                  Hapus ikon
+                </button>
+              </>
+            ) : (
+              <p className="font-jet text-[9px] uppercase tracking-[.08em] text-muted">
+                Select an icon or upload one for this skill.
+              </p>
+            )}
+          </div>
         </EditorField>
       </EditorSection>
     </EditorShell>

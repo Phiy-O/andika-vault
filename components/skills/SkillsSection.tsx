@@ -37,6 +37,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
               alt=""
               width={48}
               height={48}
+              unoptimized
               aria-hidden="true"
             />
             <span>{skill.name}</span>

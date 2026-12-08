@@ -4,6 +4,7 @@ import { requireAdmin } from "@/src/lib/auth";
 import { skillService } from "@/src/services";
 import { updateSkill } from "@/src/actions/skill";
 import { revalidatePublicContent } from "@/src/lib/revalidate-public";
+import { cleanupCloudinaryImages } from "@/src/lib/cloudinary-cleanup";
 
 export async function PATCH(
   req: Request,
@@ -14,9 +15,13 @@ export async function PATCH(
   const { id } = await params;
   const body = await readJsonObject(req);
   if (!body) return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  const previous = await skillService.getById(id);
   const result = await updateSkill(id, body);
   if (result.error) {
     return NextResponse.json({ error: result.error }, { status: 400 });
+  }
+  if (previous?.iconSrc && previous.iconSrc !== result.data?.iconSrc) {
+    await cleanupCloudinaryImages([previous.iconSrc]);
   }
   return NextResponse.json(result.data);
 }
@@ -29,7 +34,9 @@ export async function DELETE(
 
   const { id } = await params;
   try {
+    const skill = await skillService.getById(id);
     await skillService.delete(id);
+    if (skill?.iconSrc) await cleanupCloudinaryImages([skill.iconSrc]);
     revalidatePublicContent();
     return NextResponse.json({ ok: true });
   } catch {
