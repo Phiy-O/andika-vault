@@ -1,16 +1,36 @@
+import type { Metadata } from "next";
 import { BlogContent } from "../../components/blog/BlogContent";
 import { PublicShell } from "../../components/layout/PublicShell";
 import { blogPostService } from "@/src/services";
+import { DEFAULT_OG_IMAGE } from "@/src/lib/site-url";
 
 export const revalidate = 3600;
 
-export const metadata = {
+const BLOG_DESCRIPTION =
+  "Notes on technology, hobbies and entertainment, and productivity and education from Andika.";
+
+export const metadata: Metadata = {
   title: "Blog | Andika",
-  description: "Technical notes, engineering experiments, and practical ideas.",
+  description: BLOG_DESCRIPTION,
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: "Blog | Andika",
+    description: BLOG_DESCRIPTION,
+    siteName: "Andika | Portofolio",
+    images: [{ url: DEFAULT_OG_IMAGE, alt: "Andika" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Andika",
+    description: BLOG_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default async function BlogPage() {
-  const posts = await blogPostService.getVisibleForArchive();
+  const posts = await blogPostService.getVisible();
 
   return (
     <PublicShell>

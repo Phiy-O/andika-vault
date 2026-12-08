@@ -7,6 +7,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: "Achievements | Andika",
   description: "Achievements, milestones, and certificates from Andika's journey.",
+  alternates: { canonical: "/achievements" },
 };
 
 export default async function AchievementsPage() {

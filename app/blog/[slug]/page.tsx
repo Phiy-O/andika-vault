@@ -20,7 +20,14 @@ import {
 } from "@/src/lib/article-content";
 import { blogPostService } from "@/src/services";
 import { getSiteSettings } from "@/src/actions/site-setting";
+import { resolveAboutIntroText } from "@/src/lib/about-intro";
 import { requireAdmin } from "@/src/lib/auth";
+import { getSiteUrl } from "@/src/lib/site-url";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  buildBlogPostingSchema,
+  buildBreadcrumbSchema,
+} from "@/src/lib/structured-data";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +42,7 @@ export async function generateMetadata({
     ? await blogPostService.getBySlug(slug)
     : await blogPostService.getVisibleBySlug(slug);
   if (!post) return { title: "Blog | Andika" };
-  const siteUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
+  const siteUrl = getSiteUrl();
   const image = resolveThumbnail(
     post.thumbnail,
     `${siteUrl}${DEFAULT_BLOG_THUMBNAIL}`,
@@ -47,10 +54,12 @@ export async function generateMetadata({
       title: `${post.title} | Andika`,
       description: post.excerpt,
       type: "article",
+      url: `/blog/${post.slug}`,
       images: [{ url: image, alt: post.title }],
     },
     twitter: { card: "summary_large_image", images: [image] },
     alternates: {
+      canonical: `/blog/${post.slug}`,
       types: {
         "application/rss+xml": `${siteUrl}/api/blog/rss`,
       },
@@ -86,9 +95,7 @@ export default async function BlogPostPage({
   const readTime = formatReadTime(post.readTime);
   const authorName = settings?.aboutName?.trim() || "Andika";
   const authorRole = settings?.aboutRole?.trim() || "Software Engineer";
-  const authorBio =
-    settings?.aboutIntro?.trim() ||
-    "Building useful software with a focus on resilient systems and thoughtful interfaces.";
+  const authorBio = resolveAboutIntroText(settings?.aboutIntro ?? "");
 
   const { html, headings } = buildArticleContent(post.body);
   const tocHeadings: TocHeading[] =
@@ -113,8 +120,34 @@ export default async function BlogPostPage({
     })
     .slice(0, 3);
 
+  const siteUrl = getSiteUrl();
+  const postUrl = `${siteUrl}/blog/${post.slug}`;
+  const postImage = resolveThumbnail(
+    post.thumbnail,
+    `${siteUrl}${DEFAULT_BLOG_THUMBNAIL}`,
+  );
+  const structuredData = [
+    buildBlogPostingSchema({
+      title: post.title,
+      excerpt: post.excerpt,
+      slug: post.slug,
+      category: post.category,
+      tags: post.tags,
+      publishedAt: post.publishedAt,
+      updatedAt: post.updatedAt,
+      image: postImage,
+      authorName,
+    }),
+    buildBreadcrumbSchema([
+      { name: "Home", url: siteUrl },
+      { name: "Blog", url: `${siteUrl}/blog` },
+      { name: post.title, url: postUrl },
+    ]),
+  ];
+
   return (
     <PublicShell>
+      <JsonLd data={structuredData} />
       <main className="bg-background text-[#1b1b1b]">
         <ArticleHeader
           title={post.title}

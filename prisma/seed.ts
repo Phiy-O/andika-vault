@@ -13,9 +13,9 @@ const dummyProjects = [
   { title: "Runtime Lab", slug: "runtime-lab", description: "Small experiments around timing, state, and system behavior.", body: "Runtime Lab collects experiments with timers, queues, and synchronization.", techStack: ["Go", "Linux", "TypeScript"], category: "tool", sortOrder: 22 },
 ];
 const dummyPosts = [
-  { title: "Designing for failure", slug: "designing-for-failure", excerpt: "Reliable systems make failure visible, bounded, and recoverable.", body: "Failure is part of production software. The useful question is whether it remains understandable.", category: "Systems", readTime: "04 min read", date: "2026-11-10", sortOrder: 20 },
-  { title: "Small tools, sharp edges", slug: "small-tools-sharp-edges", excerpt: "Small tools teach more when behavior stays visible.", body: "Small experiments shorten the distance between intention and result.", category: "Engineering", readTime: "05 min read", date: "2026-11-03", sortOrder: 21 },
-  { title: "Readable architecture", slug: "readable-architecture", excerpt: "Architecture should help people understand what systems do.", body: "Names, boundaries, and boring control flow often outperform cleverness.", category: "Perspective", readTime: "03 min read", date: "2026-10-27", sortOrder: 22 },
+  { title: "Designing for failure", slug: "designing-for-failure", excerpt: "Reliable systems make failure visible, bounded, and recoverable.", body: "Failure is part of production software. The useful question is whether it remains understandable.", category: "Technology", readTime: "04 min read", date: "2026-11-10", sortOrder: 20 },
+  { title: "Small tools, sharp edges", slug: "small-tools-sharp-edges", excerpt: "Small tools teach more when behavior stays visible.", body: "Small experiments shorten the distance between intention and result.", category: "Productivity & Education", readTime: "05 min read", date: "2026-11-03", sortOrder: 21 },
+  { title: "Readable architecture", slug: "readable-architecture", excerpt: "Architecture should help people understand what systems do.", body: "Names, boundaries, and boring control flow often outperform cleverness.", category: "Technology", readTime: "03 min read", date: "2026-10-27", sortOrder: 22 },
 ];
 const dummyCertificates = [
   { id: "dummy-distributed-systems", title: "Completed distributed systems field study", issuer: "Elias Reid Lab", description: "Built experiments around queues, state synchronization, and service failure modes.", date: "2026-11-10", sortOrder: 20 },

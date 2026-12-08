@@ -6,7 +6,7 @@ import { ContactForm } from "../../components/contact/ContactForm";
 import { getSiteSettings } from "@/src/actions/site-setting";
 
 export const revalidate = 3600;
-export const metadata = { title: "Contact | Andika", description: "Get in touch with Andika about a thoughtful digital project." };
+export const metadata = { title: "Contact | Andika", description: "Get in touch with Andika about a thoughtful digital project.", alternates: { canonical: "/contact" } };
 
 const mono = "font-mono text-[10px] font-bold uppercase tracking-[.1em]";
 

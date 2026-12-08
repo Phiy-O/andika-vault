@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { blogPostService, projectService } from "@/src/services";
+import { getSiteUrl } from "@/src/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
+  const baseUrl = getSiteUrl();
 
   const staticRoutes = ["", "/about", "/achievements", "/blog", "/contact", "/projects"].map(
     (route) => ({

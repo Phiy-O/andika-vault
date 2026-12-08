@@ -44,6 +44,7 @@ export function HeroImageSlider() {
             alt={image.alt}
             fill
             priority={index === 0}
+            fetchPriority={index === 0 ? "high" : "low"}
             sizes="(max-width: 1024px) 90vw, 520px"
             aria-hidden={active !== index}
             data-active={active === index}

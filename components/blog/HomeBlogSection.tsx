@@ -67,6 +67,8 @@ export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
                   800,
                 )}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover"
               />
             </div>

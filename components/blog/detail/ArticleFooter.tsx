@@ -53,7 +53,7 @@ export function ArticleFooter({
 
       <div className="mt-6 border-2 border-[#1b1b1b] bg-[#fffdf7] p-5 shadow-[3px_3px_0_#1b1b1b] sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
-          <div className="relative size-16 shrink-0 overflow-hidden rounded-[12px] border-2 border-[#1b1b1b] shadow-[2px_2px_0_#1b1b1b]">
+          <div className="relative size-16 shrink-0 overflow-hidden border-2 border-[#1b1b1b] shadow-[2px_2px_0_#1b1b1b]">
             <Image
               src="/images/andika-profile.png"
               alt={`${authorName} portrait`}

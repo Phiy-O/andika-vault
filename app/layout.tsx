@@ -4,14 +4,13 @@ import {
   Fraunces,
   Geist_Mono,
   Inter,
-  JetBrains_Mono,
-  Space_Grotesk,
 } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import AuthProvider from "@/components/SessionProvider";
 import { ToastProvider } from "@/components/ui/Toast";
+import { getSiteUrl, DEFAULT_OG_IMAGE } from "@/src/lib/site-url";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,7 +21,8 @@ const calligraphy = Cormorant_Garamond({
   variable: "--font-calligraphy",
   subsets: ["latin"],
   style: ["italic"],
-  weight: ["400", "500", "600"],
+  weight: ["600"],
+  preload: false,
 });
 
 const display = Fraunces({
@@ -36,21 +36,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
-  const image = `${siteUrl}/images/andika-profile.png`;
+  const siteUrl = getSiteUrl();
+  const image = `${siteUrl}${DEFAULT_OG_IMAGE}`;
   const title = "Andika | Portofolio";
   const description = "The portfolio and journal of Andika, a software engineer creating thoughtful digital products.";
 
@@ -82,8 +70,8 @@ export default async function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${display.variable} ${calligraphy.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      lang="id"
+      className={`${inter.variable} ${display.variable} ${calligraphy.variable} ${geistMono.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col">

@@ -560,6 +560,7 @@ function ProjectCard({
                 src={optimizeCloudinaryUrl(thumbnail, 800)}
                 alt=""
                 loading="lazy"
+                decoding="async"
                 className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>

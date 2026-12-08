@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { blogPostService, siteSettingService } from "@/src/services";
+import { getSiteUrl } from "@/src/lib/site-url";
 
 export const revalidate = 3600;
-
-const FALLBACK_SITE_URL = "https://andika.dev";
 
 const XML_ENTITIES: Record<string, string> = {
   "&": "&amp;",
@@ -23,12 +22,9 @@ export async function GET() {
     siteSettingService.get().catch(() => null),
   ]);
 
-  const siteUrl = (process.env.NEXTAUTH_URL || FALLBACK_SITE_URL).replace(
-    /\/+$/,
-    ""
-  );
+  const siteUrl = getSiteUrl();
   const channelTitle = "Andika | Blog";
-  const channelDescription = "Technical notes, engineering experiments, and practical ideas.";
+  const channelDescription = "Notes on technology, hobbies and entertainment, and productivity and education from Andika.";
   const feedUrl = `${siteUrl}/api/blog/rss`;
   const lastBuildDate = new Date().toUTCString();
 

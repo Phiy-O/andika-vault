@@ -32,14 +32,9 @@ import {
   formatRelativeTime,
   shortRecordId,
 } from "@/components/admin/workspace/utils";
+import { BLOG_CATEGORY_NAMES } from "@/src/lib/blog-categories";
 
-const CATEGORIES = [
-  "Sharing Information",
-  "Personal",
-  "Tutorial",
-  "Web Development",
-  "Artificial Intelligence",
-];
+const CATEGORIES: string[] = [...BLOG_CATEGORY_NAMES];
 
 const DEFAULT_PREVIEW_AUTHOR: PreviewAuthor = {
   name: "Andika",

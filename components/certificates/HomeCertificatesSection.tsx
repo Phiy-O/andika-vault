@@ -74,6 +74,8 @@ export function HomeCertificatesSection({
                 <img
                   src={resolveThumbnail(cert.image, DEFAULT_ACHIEVEMENT_THUMBNAIL)}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>

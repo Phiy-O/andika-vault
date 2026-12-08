@@ -10,6 +10,10 @@ import {
 } from "@/src/lib/default-thumbnails";
 import { sortBlogPosts, type BlogSort } from "@/src/lib/blog-sort";
 import { normalizeBlogSearchText } from "@/src/lib/blog-search";
+import {
+  BLOG_CATEGORY_FILTERS,
+  type BlogCategoryFilter,
+} from "@/src/lib/blog-categories";
 
 type BlogPost = {
   id: string;
@@ -17,15 +21,15 @@ type BlogPost = {
   slug: string;
   excerpt: string;
   category: string;
+  tags: string[];
   readTime: string;
   publishedAt: Date;
   thumbnail: string | null;
   isVisible: boolean;
   sortOrder: number;
-  searchText: string;
 };
 
-type Category = "all" | "perspective" | "personal" | "process";
+type Category = BlogCategoryFilter;
 
 const ITEMS_PER_PAGE = 6;
 const dateFormatter = new Intl.DateTimeFormat("en", {
@@ -39,10 +43,7 @@ const shortDateFormatter = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 const categories: { value: Category; label: string }[] = [
-  { value: "all", label: "ALL" },
-  { value: "perspective", label: "ENGINEERING" },
-  { value: "personal", label: "THOUGHTS" },
-  { value: "process", label: "EXPERIMENTS" },
+  ...BLOG_CATEGORY_FILTERS,
 ];
 const mono = "font-mono text-[10px] font-bold uppercase tracking-[.1em]";
 const border = "border-2 border-[#1b1b1b]";
@@ -107,7 +108,7 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
         activeCategory === "all" ||
         post.category.toLowerCase() === activeCategory;
       const searchableText = normalizeBlogSearchText(
-        `${post.title} ${post.excerpt} ${post.category} ${post.searchText}`,
+        `${post.title} ${post.excerpt} ${post.category} ${post.tags.join(" ")}`,
       );
       const matchesQuery = !query || searchableText.includes(query);
       return matchesCategory && matchesQuery;
@@ -182,10 +183,10 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
               </div>
               <div className="mt-5 max-w-[576px]">
                 <p className="font-serif text-[17px] leading-[1.65] text-[#58413f] sm:text-[18px]">
-                  Technical notes, engineering experiments, architecture
-                  retrospectives, and practical ideas worth documenting across
-                  distributed systems, frontend engineering, and hardware
-                  prototypes.
+                  Practical notes on technology, hobbies and entertainment,
+                  and productivity and education. First-hand experiments,
+                  useful guides, and ideas worth documenting for everyday life
+                  and work.
                 </p>
               </div>
             </div>
@@ -296,7 +297,7 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
                   setSearch(event.target.value);
                   reset();
                 }}
-                placeholder="Search articles, topics, or code..."
+                placeholder="Search articles, topics, or tags..."
                 className={`${mono} h-10 w-full border-2 border-[#1b1b1b] bg-[#faf6ee] pl-8 outline-none focus-visible:ring-2 focus-visible:ring-[#f16b5e] ${
                   search ? "pr-10" : "pr-2"
                 }`}
@@ -535,6 +536,7 @@ function FeaturedDispatch({ post, index }: { post: BlogPost; index: number }) {
                   src={optimizeCloudinaryUrl(thumbnail, 1200)}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   className="size-full object-cover"
                 />
               </div>
@@ -583,6 +585,7 @@ function BlogCard({ post, index }: { post: BlogPost; index: number }) {
                 src={optimizeCloudinaryUrl(thumbnail, 800)}
                 alt=""
                 loading="lazy"
+                decoding="async"
                 className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>

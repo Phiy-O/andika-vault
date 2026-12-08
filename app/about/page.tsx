@@ -16,6 +16,7 @@ export const revalidate = 3600;
 export const metadata = {
   title: "About | Andika",
   description: "Learn about Andika's approach to building useful digital products.",
+  alternates: { canonical: "/about" },
 };
 
 const mono = "font-mono text-[10px] font-bold uppercase tracking-[.1em]";

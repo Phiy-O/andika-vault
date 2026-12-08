@@ -10,6 +10,33 @@ export { DEFAULT_BLOG_THUMBNAIL } from "@/src/lib/default-thumbnails";
 export function getCategoryTheme(category: string): CategoryTheme {
   const value = category.toLowerCase();
 
+  if (/technolog/.test(value)) {
+    return {
+      background: "#d0e4ff",
+      text: "#001d35",
+      border: "#1b1b1b",
+      dot: "#0062a1",
+    };
+  }
+
+  if (/(hobb|entertain)/.test(value)) {
+    return {
+      background: "#ffdad6",
+      text: "#630004",
+      border: "#ba1a1a",
+      dot: "#ba1a1a",
+    };
+  }
+
+  if (/(productiv|educat|learning|study)/.test(value)) {
+    return {
+      background: "#6ffbbe",
+      text: "#002113",
+      border: "#006c49",
+      dot: "#006c49",
+    };
+  }
+
   if (/(frontend|front-end|web|react|ui|next)/.test(value)) {
     return {
       background: "#6ffbbe",

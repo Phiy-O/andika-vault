@@ -85,6 +85,8 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
           <img
             src={image}
             alt={cert.title}
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 size-full object-cover"
           />
           <button

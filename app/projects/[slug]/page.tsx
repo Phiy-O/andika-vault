@@ -17,6 +17,9 @@ import {
 import { ScreenshotSlider } from "@/components/projects/ScreenshotSlider";
 import { requireAdmin } from "@/src/lib/auth";
 import { sanitizeContent } from "@/src/lib/sanitize";
+import { getSiteUrl } from "@/src/lib/site-url";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/src/lib/structured-data";
 import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -248,7 +251,7 @@ export async function generateMetadata({
     ? await projectService.getBySlug(slug)
     : await projectService.getVisibleBySlug(slug);
   if (!project) return { title: "Projects | Andika" };
-  const siteUrl = process.env.NEXTAUTH_URL || "https://andika.dev";
+  const siteUrl = getSiteUrl();
   const fallbackImage = resolveThumbnail(
     project.screenshots?.[0],
     `${siteUrl}${DEFAULT_PROJECT_THUMBNAIL}`,
@@ -261,9 +264,11 @@ export async function generateMetadata({
       title: `${project.title} | Andika`,
       description: project.description,
       type: "article",
+      url: `/projects/${project.slug}`,
       images: [{ url: image, alt: `${project.title} cover` }],
     },
     twitter: { card: "summary_large_image", images: [image] },
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 
@@ -298,9 +303,17 @@ export default async function ProjectDetailPage({
   );
   const isHtml = project.body.trimStart().startsWith("<");
   const sections = isHtml ? [] : parseCaseStudy(project.body);
+  const siteUrl = getSiteUrl();
 
   return (
     <PublicShell>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", url: siteUrl },
+          { name: "Projects", url: `${siteUrl}/projects` },
+          { name: project.title, url: `${siteUrl}/projects/${project.slug}` },
+        ])}
+      />
       <main className="bg-background px-[5.5vw] pb-24 pt-16 text-foreground max-md:px-4">
         <article className="mx-auto w-full max-w-[1100px]">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3">

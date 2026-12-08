@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { SITE_SETTINGS_DEFAULTS } from "../src/lib/validations/site-settings";
-import { resolveAboutIntroHtml } from "../src/lib/about-intro";
+import { resolveAboutIntroHtml, resolveAboutIntroText } from "../src/lib/about-intro";
 
 function main(): void {
   const emptyEditorValue = '<p class="lexkit-paragraph"><br /></p>';
@@ -26,6 +26,33 @@ function main(): void {
   assert.ok(!unsafe.includes("<script"), "script tags are removed");
   assert.ok(!unsafe.includes("alert(1)"), "script content is removed");
   assert.ok(unsafe.includes("Safe text"), "safe text remains");
+
+  assert.equal(
+    resolveAboutIntroText(emptyEditorValue),
+    SITE_SETTINGS_DEFAULTS.aboutIntro,
+    "empty editor markup resolves to the default plain-text intro"
+  );
+
+  assert.equal(
+    resolveAboutIntroText(""),
+    SITE_SETTINGS_DEFAULTS.aboutIntro,
+    "empty string resolves to the default plain-text intro"
+  );
+
+  assert.equal(
+    resolveAboutIntroText(
+      "<p>Hello <strong>world</strong> &amp; friends<br />second line</p>"
+    ),
+    "Hello world & friends second line",
+    "rich text is flattened to readable plain text"
+  );
+
+  assert.ok(
+    !resolveAboutIntroText('<p class="lexkit-paragraph"><br /></p>').includes(
+      "lexkit-paragraph"
+    ),
+    "raw editor markup never leaks into plain-text surfaces"
+  );
 
   console.log("about intro tests passed");
 }
