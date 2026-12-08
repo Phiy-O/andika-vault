@@ -19,7 +19,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "javascript",
     name: "JavaScript",
-    iconSrc: "/icons/skills/javascript.svg",
+    iconSrc: "",
     category: "frontend",
     sortOrder: 1,
     isVisible: true,
@@ -27,7 +27,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "typescript",
     name: "TypeScript",
-    iconSrc: "/icons/skills/typescript.svg",
+    iconSrc: "",
     category: "frontend",
     sortOrder: 2,
     isVisible: true,
@@ -35,7 +35,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "react",
     name: "React",
-    iconSrc: "/icons/skills/react.svg",
+    iconSrc: "",
     category: "frontend",
     sortOrder: 3,
     isVisible: true,
@@ -43,7 +43,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "nextjs",
     name: "Next.js",
-    iconSrc: "/icons/skills/nextjs.svg",
+    iconSrc: "",
     category: "frontend",
     sortOrder: 4,
     isVisible: true,
@@ -51,7 +51,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "tailwindcss",
     name: "Tailwind CSS",
-    iconSrc: "/icons/skills/tailwindcss.svg",
+    iconSrc: "",
     category: "frontend",
     sortOrder: 5,
     isVisible: true,
@@ -59,7 +59,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "sass",
     name: "Sass",
-    iconSrc: "/icons/skills/sass.svg",
+    iconSrc: "",
     category: "frontend",
     sortOrder: 6,
     isVisible: true,
@@ -67,7 +67,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "nodejs",
     name: "Node.js",
-    iconSrc: "/icons/skills/nodejs.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 7,
     isVisible: true,
@@ -75,7 +75,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "express",
     name: "Express.js",
-    iconSrc: "/icons/skills/express.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 8,
     isVisible: true,
@@ -83,7 +83,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "postgresql",
     name: "PostgreSQL",
-    iconSrc: "/icons/skills/postgresql.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 9,
     isVisible: true,
@@ -91,7 +91,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "mongodb",
     name: "MongoDB",
-    iconSrc: "/icons/skills/mongodb.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 10,
     isVisible: true,
@@ -99,7 +99,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "python",
     name: "Python",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 11,
     isVisible: true,
@@ -107,7 +107,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "restful-api",
     name: "RESTful API",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 12,
     isVisible: true,
@@ -115,7 +115,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "github-actions",
     name: "GitHub Actions",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 13,
     isVisible: true,
@@ -123,7 +123,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "gcp",
     name: "Google Cloud Platform (GCP)",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 14,
     isVisible: true,
@@ -131,7 +131,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "vercel",
     name: "Vercel",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 15,
     isVisible: true,
@@ -139,7 +139,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "supabase",
     name: "Supabase",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "backend",
     sortOrder: 16,
     isVisible: true,
@@ -147,7 +147,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "figma",
     name: "Figma",
-    iconSrc: "/icons/skills/figma.svg",
+    iconSrc: "",
     category: "tools",
     sortOrder: 17,
     isVisible: true,
@@ -155,7 +155,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "git",
     name: "Git",
-    iconSrc: "/icons/skills/git.svg",
+    iconSrc: "",
     category: "tools",
     sortOrder: 18,
     isVisible: true,
@@ -163,7 +163,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "ml-dl",
     name: "ML/DL",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "tools",
     sortOrder: 19,
     isVisible: true,
@@ -171,7 +171,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "data-visualization",
     name: "Data Visualization",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "tools",
     sortOrder: 20,
     isVisible: true,
@@ -179,7 +179,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "postman",
     name: "Postman",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "tools",
     sortOrder: 21,
     isVisible: true,
@@ -187,7 +187,7 @@ export const homeSkills: HomeSkill[] = [
   {
     id: "godot-engine",
     name: "Godot Engine",
-    iconSrc: "/icons/skills/generic.svg",
+    iconSrc: "",
     category: "tools",
     sortOrder: 22,
     isVisible: true,
