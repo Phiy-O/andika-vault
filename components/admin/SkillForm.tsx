@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Image from "next/image";
-import { Check } from "lucide-react";
 import type { Skill } from "@prisma/client";
 import { useToast } from "@/components/ui/Toast";
 import { skillCategories } from "@/src/types";
@@ -29,23 +28,6 @@ import {
   formatCategory,
 } from "@/components/admin/workspace/utils";
 
-const ICON_OPTIONS = [
-  "javascript",
-  "typescript",
-  "react",
-  "nextjs",
-  "tailwindcss",
-  "sass",
-  "nodejs",
-  "express",
-  "postgresql",
-  "mongodb",
-  "figma",
-  "cypress",
-  "storybook",
-  "git",
-];
-
 interface Props {
   skill?: Skill | null;
 }
@@ -56,9 +38,6 @@ export function SkillForm({ skill }: Props) {
   const showToast = useToast();
 
   const [name, setName] = useState(skill?.name ?? "");
-  const [iconKey, setIconKey] = useState(
-    skill?.iconSrc?.replace("/icons/skills/", "").replace(".svg", "") ?? ""
-  );
   const [iconSrc, setIconSrc] = useState(skill?.iconSrc ?? "");
   const [category, setCategory] = useState(skill?.category ?? "frontend");
   const [sortOrder, setSortOrder] = useState(skill?.sortOrder ?? 0);
@@ -66,21 +45,7 @@ export function SkillForm({ skill }: Props) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const isCustomIcon =
-    iconSrc.length > 0 && !iconSrc.startsWith("/icons/skills/");
-
-  function selectIcon(key: string) {
-    setIconKey(key);
-    setIconSrc(`/icons/skills/${key}.svg`);
-  }
-
-  function setCustomIcon(url: string) {
-    setIconKey("");
-    setIconSrc(url);
-  }
-
   function clearIcon() {
-    setIconKey("");
     setIconSrc("");
   }
 
@@ -280,51 +245,15 @@ export function SkillForm({ skill }: Props) {
         </div>
       </EditorSection>
 
-      <EditorSection index="02" title="Icon" meta="Preset or custom">
+      <EditorSection index="02" title="Icon" meta="Upload">
         <EditorField label="Icon" required>
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
-            {ICON_OPTIONS.map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => selectIcon(key)}
-                aria-pressed={iconKey === key}
-                aria-label={`Use ${key} icon`}
-                className={`flex h-14 items-center justify-center border-2 transition-colors ${
-                  iconKey === key
-                    ? "border-line bg-purple shadow-[2px_2px_0_var(--foreground)]"
-                    : "border-line bg-background hover:bg-admin-wash"
-                }`}
-                title={key}
-              >
-                <Image
-                  src={`/icons/skills/${key}.svg`}
-                  alt=""
-                  width={26}
-                  height={26}
-                  className="h-6.5 w-6.5"
-                  unoptimized
-                />
-                {iconKey === key && (
-                  <span className="absolute top-1 right-1 grid size-5 place-items-center bg-foreground text-background rounded-full">
-                    <Check size={10} aria-hidden="true" />
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-          <div className="mt-4 border-t-2 border-dashed border-line pt-4">
-            <p className="mb-3 font-jet text-[9px] font-bold uppercase tracking-[.08em] text-muted">
-              Or upload your own icon
-            </p>
-            <div className="max-w-44">
-              <ImageUploader
-                value={isCustomIcon ? iconSrc : ""}
-                onChange={setCustomIcon}
-                label="Upload icon"
-                aspect="square"
-              />
-            </div>
+          <div className="max-w-44">
+            <ImageUploader
+              value={iconSrc}
+              onChange={setIconSrc}
+              label="Upload icon"
+              aspect="square"
+            />
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -351,7 +280,7 @@ export function SkillForm({ skill }: Props) {
               </>
             ) : (
               <p className="font-jet text-[9px] uppercase tracking-[.08em] text-muted">
-                Select an icon or upload one for this skill.
+                Upload an icon for this skill.
               </p>
             )}
           </div>

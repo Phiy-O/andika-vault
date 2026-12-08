@@ -6,7 +6,7 @@ const root = process.cwd();
 const read = (file: string) => fs.readFileSync(path.join(root, file), "utf8");
 
 // The admin form must reuse the signed Cloudinary uploader and offer a way to
-// clear the icon, not only pick from the preset grid.
+// clear the icon. The preset grid is gone: icons are uploaded manually now.
 const skillForm = read("components/admin/SkillForm.tsx");
 assert.match(
   skillForm,
@@ -15,6 +15,11 @@ assert.match(
 );
 assert.match(skillForm, /<ImageUploader/, "SkillForm must render ImageUploader");
 assert.match(skillForm, /clearIcon|Remove icon|Hapus ikon/i, "SkillForm must allow removing the icon");
+assert.doesNotMatch(
+  skillForm,
+  /ICON_OPTIONS|selectIcon/,
+  "SkillForm must not offer the preset SVG grid"
+);
 
 // Uploaded icons are Cloudinary assets. If skills are not part of the
 // reference scan the nightly cleanup deletes them as orphans.
