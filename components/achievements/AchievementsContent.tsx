@@ -40,10 +40,24 @@ const badgeLabel = {
 } as const;
 
 const specimenLabel = {
-  CERTIFICATION: "VERIFIED KERNEL LEVEL",
-  AWARD: "GLOBAL INITIATIVE // JUDGES' CHOICE",
-  COMPETITION: "COMPETITIVE ENGINEERING",
-  COMMUNITY_OPENSOURCE: "PUBLIC COMMIT HISTORY",
+  CERTIFICATION: "ISSUER ATTESTED",
+  AWARD: "JUDGES' SELECTION",
+  COMPETITION: "RANKED RESULT",
+  COMMUNITY_OPENSOURCE: "PUBLIC COMMITS",
+} as const;
+
+const recordLabel = {
+  CERTIFICATION: "CREDENTIAL CERTIFICATE",
+  AWARD: "AWARD CREDENTIAL",
+  COMPETITION: "COMPETITION CREDENTIAL",
+  COMMUNITY_OPENSOURCE: "OPEN SOURCE CREDENTIAL",
+} as const;
+
+const codePrefix = {
+  CERTIFICATION: "CERT",
+  AWARD: "AWARD",
+  COMPETITION: "COMP",
+  COMMUNITY_OPENSOURCE: "COMM",
 } as const;
 
 const actionLabel = {
@@ -60,8 +74,14 @@ function yearOf(date: Date) {
   return new Date(date).getFullYear();
 }
 
-function codeOf(id: string) {
-  return `REF-${id.slice(-8).toUpperCase()}`;
+function recordCode(
+  category: keyof typeof codePrefix,
+  issueDate: Date | string,
+) {
+  const date = new Date(issueDate);
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${codePrefix[category]}-${day}${month}${date.getUTCFullYear()}`;
 }
 
 function hashOf(id: string) {
@@ -356,7 +376,9 @@ function FeaturedAchievement({
     <section>
       <div className={`${mono} mb-2 flex items-center justify-between gap-3 text-[#a9362e]`}>
         <span>{"★ LEAD RECOGNITION // HIGHEST DISTINCTION"}</span>
-        <span className="shrink-0 text-[#8b716e]">{`REF: ${cert.id.slice(0, 8).toUpperCase()}`}</span>
+        <span className="shrink-0 text-[#8b716e]">
+          {recordCode(cert.category, cert.issueDate)}
+        </span>
       </div>
 
       <article
@@ -499,7 +521,9 @@ function AchievementCard({
               <Icon className="size-5" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className={`${mono} block truncate`}>{codeOf(cert.id)}</span>
+              <span className={`${mono} block truncate`}>
+                {recordCode(cert.category, cert.issueDate)}
+              </span>
               <span className={`${mono} mt-0.5 block truncate text-[9px] text-[#8b716e]`}>
                 {specimenLabel[cert.category]}
               </span>
@@ -537,7 +561,9 @@ function AchievementCard({
       <div
         className={`${mono} mt-auto flex items-center justify-between gap-3 border-t-2 border-[#1b1b1b] px-5 py-3`}
       >
-        <span className="truncate text-[#8b716e]">{`ID: ${cert.id.slice(0, 8).toUpperCase()}`}</span>
+        <span className="truncate text-[#8b716e]">
+          {recordLabel[cert.category]}
+        </span>
         <span className="flex shrink-0 items-center gap-1 text-[#a9362e]">
           {actionLabel[cert.category]}
           <ArrowUpRight className="size-3.5" aria-hidden="true" />

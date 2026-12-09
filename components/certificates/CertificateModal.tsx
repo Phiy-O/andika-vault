@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Flag,
   GitBranch,
+  Maximize2,
   Trophy,
   X,
 } from "lucide-react";
@@ -16,6 +17,7 @@ import {
   DEFAULT_ACHIEVEMENT_THUMBNAIL,
   resolveThumbnail,
 } from "@/src/lib/default-thumbnails";
+import { optimizeCloudinaryUrl } from "@/src/lib/cloudinary-url";
 
 const dateFormatter = new Intl.DateTimeFormat("en", {
   month: "long",
@@ -54,6 +56,8 @@ type CertificateModalProps = {
 export function CertificateModal({ cert, onClose }: CertificateModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const image = resolveThumbnail(cert.image, DEFAULT_ACHIEVEMENT_THUMBNAIL);
+  const previewImage = optimizeCloudinaryUrl(image, 1200);
+  const hasCustomImage = image !== DEFAULT_ACHIEVEMENT_THUMBNAIL;
   const category = categoryMeta[cert.category];
   const CategoryIcon = category.Icon;
   const hasCredential = Boolean(cert.credentialUrl && cert.credentialUrl !== "#");
@@ -72,6 +76,20 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
     if (e.target === dialogRef.current) onClose();
   }
 
+  const preview = (
+    <img
+      src={previewImage}
+      alt={
+        hasCustomImage
+          ? `Certificate: ${cert.title}`
+          : `Default certificate image for ${cert.title}`
+      }
+      loading="lazy"
+      decoding="async"
+      className="max-h-[calc(60vh-1.5rem)] max-w-full object-contain"
+    />
+  );
+
   return (
     <dialog
       ref={dialogRef}
@@ -81,14 +99,26 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
       className="fixed inset-0 z-50 m-auto w-full max-w-[640px] border-0 bg-transparent p-4 backdrop:bg-black/60 open:flex open:items-center open:justify-center"
     >
       <div className="relative max-h-[90vh] w-full overflow-y-auto border-2 border-foreground bg-surface shadow-[4px_4px_0_var(--foreground)]">
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b-2 border-foreground bg-[#faf6ee]">
-          <img
-            src={image}
-            alt={cert.title}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover"
-          />
+        <div className="relative border-b-2 border-foreground bg-[#faf6ee]">
+          <div className="flex max-h-[60vh] min-h-[200px] items-center justify-center p-3">
+            {hasCustomImage ? (
+              <a
+                href={image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open full-size certificate for ${cert.title}`}
+                className="group relative flex max-h-[calc(60vh-1.5rem)] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                {preview}
+                <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1 border-2 border-foreground bg-surface px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-wide shadow-[2px_2px_0_var(--foreground)]">
+                  <Maximize2 size={12} aria-hidden="true" />
+                  Expand
+                </span>
+              </a>
+            ) : (
+              preview
+            )}
+          </div>
           <button
             onClick={onClose}
             className="absolute right-3 top-3 border-2 border-foreground bg-surface p-2 font-bold shadow-[3px_3px_0_var(--foreground)] transition-transform hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0_var(--foreground)]"
@@ -156,7 +186,7 @@ export function CertificateModal({ cert, onClose }: CertificateModalProps) {
               href={cert.credentialUrl ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 border-2 border-foreground bg-foreground px-5 py-3 font-bold shadow-[4px_4px_0_var(--line)] transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_var(--line)]"
+              className="inline-flex w-fit items-center gap-2 border-2 border-foreground bg-[#f16b5e] px-5 py-3 font-bold text-foreground shadow-[4px_4px_0_var(--line)] transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_var(--line)]"
             >
               <ExternalLink size={16} />
               View credential
