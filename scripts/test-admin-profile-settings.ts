@@ -7,7 +7,7 @@ import {
 const parsed = siteSettingsSchema.parse(SITE_SETTINGS_DEFAULTS);
 assert.equal(parsed.adminName, "Andika Piyo");
 assert.equal(parsed.adminRole, "Full-stack Developer");
-assert.equal(parsed.aboutName, "Andika");
+assert.equal(parsed.aboutName, "Andika Vio Pratama");
 assert.equal(parsed.aboutRole, "Software Engineer");
 assert.equal(
   siteSettingsSchema.safeParse({

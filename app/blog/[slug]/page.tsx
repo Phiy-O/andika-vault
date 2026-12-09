@@ -20,7 +20,6 @@ import {
 } from "@/src/lib/article-content";
 import { blogPostService } from "@/src/services";
 import { getSiteSettings } from "@/src/actions/site-setting";
-import { resolveAboutIntroText } from "@/src/lib/about-intro";
 import { requireAdmin } from "@/src/lib/auth";
 import { getSiteUrl } from "@/src/lib/site-url";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -30,6 +29,9 @@ import {
 } from "@/src/lib/structured-data";
 
 export const dynamic = "force-dynamic";
+
+const AUTHOR_BIO =
+  "Andika Vio Pratama is a software developer and Informatics student at Universitas Alma Ata. He writes about web development, TypeScript, Next.js, and AI based on his own projects and experiments.";
 
 export async function generateMetadata({
   params,
@@ -93,9 +95,9 @@ export default async function BlogPostPage({
 
   const date = formatArticleDate(post.publishedAt);
   const readTime = formatReadTime(post.readTime);
-  const authorName = settings?.aboutName?.trim() || "Andika";
+  const authorName = settings?.aboutName?.trim() || "Andika Vio Pratama";
   const authorRole = settings?.aboutRole?.trim() || "Software Engineer";
-  const authorBio = resolveAboutIntroText(settings?.aboutIntro ?? "");
+  const authorBio = AUTHOR_BIO;
 
   const { html, headings } = buildArticleContent(post.body);
   const tocHeadings: TocHeading[] =

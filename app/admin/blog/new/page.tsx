@@ -7,7 +7,7 @@ export default async function NewBlogPage() {
   return (
     <BlogForm
       previewAuthor={{
-        name: settings?.aboutName?.trim() || "Andika",
+        name: settings?.aboutName?.trim() || "Andika Vio Pratama",
         role: settings?.aboutRole?.trim() || "Software Engineer",
       }}
     />

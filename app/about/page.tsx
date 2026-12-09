@@ -14,8 +14,8 @@ import { SITE_SETTINGS_DEFAULTS } from "@/src/lib/validations/site-settings";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "About | Andika",
-  description: "Learn about Andika's approach to building useful digital products.",
+  title: "About Andika Vio Pratama",
+  description: "About Andika Vio Pratama, a software developer and Informatics student at Universitas Alma Ata.",
   alternates: { canonical: "/about" },
 };
 
@@ -41,7 +41,7 @@ export default async function AboutPage() {
             </div>
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-7">
-                <h1 className="max-w-3xl text-[clamp(42px,5vw,68px)] font-medium font-display leading-[.94] tracking-[-.06em]">IDEAS WORTH<br />THINKING ABOUT.</h1>
+                <h1 className="max-w-3xl text-[clamp(42px,5vw,68px)] font-medium font-display leading-[.94] tracking-[-.06em]">About Andika Vio Pratama</h1>
                 <p className="max-w-2xl text-lg font-semibold leading-[1.3] text-[#a9362e]">Curious about how things work. Even more curious about how to make them better.</p>
                 <div className="max-w-2xl text-base leading-[1.65] [&>p]:mb-3 [&>p:last-child]:mb-0" dangerouslySetInnerHTML={{ __html: resolveAboutIntroHtml(content.aboutIntro) }} />
                 <div className="border-2 border-foreground bg-surface p-5 shadow-[3px_3px_0_var(--foreground)]">

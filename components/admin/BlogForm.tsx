@@ -37,7 +37,7 @@ import { BLOG_CATEGORY_NAMES } from "@/src/lib/blog-categories";
 const CATEGORIES: string[] = [...BLOG_CATEGORY_NAMES];
 
 const DEFAULT_PREVIEW_AUTHOR: PreviewAuthor = {
-  name: "Andika",
+  name: "Andika Vio Pratama",
   role: "Software Engineer",
 };
 

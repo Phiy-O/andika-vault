@@ -39,7 +39,12 @@ function absoluteUrl(value: string | null | undefined): string | undefined {
 }
 
 function socialProfiles(settings: SiteSettings): string[] {
-  return [settings.githubUrl, settings.linkedinUrl, settings.instagramUrl]
+  return [
+    settings.linkedinUrl,
+    settings.githubUrl,
+    settings.instagramUrl,
+    settings.threadsUrl,
+  ]
     .map((value) => absoluteUrl(value))
     .filter((value): value is string => Boolean(value));
 }
@@ -87,6 +92,7 @@ export function buildPersonSchema(
     ...(image ? { image } : {}),
     jobTitle: resolved.aboutRole,
     description: resolved.aboutFocus,
+    alumniOf: "Universitas Alma Ata",
     ...(profiles.length > 0 ? { sameAs: profiles } : {}),
   };
 }
@@ -99,7 +105,7 @@ export function buildBlogPostingSchema(
   const published = isoDate(post.publishedAt);
   const modified = isoDate(post.updatedAt);
   const image = absoluteUrl(post.image);
-  const authorName = post.authorName?.trim() || "Andika";
+  const authorName = post.authorName?.trim() || "Andika Vio Pratama";
 
   return {
     "@context": "https://schema.org",

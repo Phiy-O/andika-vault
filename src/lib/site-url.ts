@@ -11,7 +11,8 @@ export function getSiteUrl(): string {
 
 export const DEFAULT_OG_IMAGE = "/images/og-default.jpg";
 
-export const DEFAULT_SITE_TITLE = "Andika | Portofolio";
+export const DEFAULT_SITE_TITLE =
+  "Andika Vio Pratama | Software Engineer and Informatics Student";
 
 export const DEFAULT_SITE_DESCRIPTION =
-  "The portfolio and journal of Andika, a software engineer creating thoughtful digital products.";
+  "The portfolio and journal of Andika Vio Pratama, a software engineer and Informatics student creating thoughtful digital products.";

@@ -39,8 +39,8 @@ const geistMono = Geist_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const image = `${siteUrl}${DEFAULT_OG_IMAGE}`;
-  const title = "Andika | Portofolio";
-  const description = "The portfolio and journal of Andika, a software engineer creating thoughtful digital products.";
+  const title = "Andika Vio Pratama | Software Engineer and Informatics Student";
+  const description = "The portfolio and journal of Andika Vio Pratama, a software engineer and Informatics student creating thoughtful digital products.";
 
   return {
     metadataBase: new URL(siteUrl),

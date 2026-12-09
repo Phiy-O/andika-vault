@@ -44,6 +44,14 @@ export function ContactSocialForm() {
         onChange={(e) => updateField("instagramUrl", e.target.value)}
         placeholder="https://instagram.com/username"
       />
+      <InputField
+        label="Threads URL"
+        htmlFor="threadsUrl"
+        type="url"
+        value={settings.threadsUrl}
+        onChange={(e) => updateField("threadsUrl", e.target.value)}
+        placeholder="https://threads.net/@username"
+      />
     </SectionCard>
   );
 }

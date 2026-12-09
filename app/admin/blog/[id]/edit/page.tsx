@@ -19,7 +19,7 @@ export default async function EditBlogPage({
     <BlogForm
       post={post}
       previewAuthor={{
-        name: settings?.aboutName?.trim() || "Andika",
+        name: settings?.aboutName?.trim() || "Andika Vio Pratama",
         role: settings?.aboutRole?.trim() || "Software Engineer",
       }}
     />

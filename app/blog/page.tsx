@@ -7,7 +7,7 @@ import { DEFAULT_OG_IMAGE } from "@/src/lib/site-url";
 export const revalidate = 3600;
 
 const BLOG_DESCRIPTION =
-  "Notes on technology, hobbies and entertainment, and productivity and education from Andika.";
+  "Notes on technology, hobbies and entertainment, and productivity and education from Andika Vio Pratama.";
 
 export const metadata: Metadata = {
   title: "Blog | Andika",
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     url: "/blog",
     title: "Blog | Andika",
     description: BLOG_DESCRIPTION,
-    siteName: "Andika | Portofolio",
-    images: [{ url: DEFAULT_OG_IMAGE, alt: "Andika" }],
+    siteName: "Andika Vio Pratama | Software Engineer and Informatics Student",
+    images: [{ url: DEFAULT_OG_IMAGE, alt: "Andika Vio Pratama" }],
   },
   twitter: {
     card: "summary_large_image",
