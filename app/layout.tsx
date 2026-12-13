@@ -44,6 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(siteUrl),
+    applicationName: "Andika Portfolio",
     title,
     description,
     openGraph: {
@@ -51,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: siteUrl,
       title,
       description,
-      siteName: title,
+      siteName: "Andika Portfolio",
       images: [{ url: image, alt: title }],
     },
     twitter: {
