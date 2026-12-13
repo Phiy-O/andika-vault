@@ -4,7 +4,6 @@ import {
 } from "@/src/lib/validations/site-settings";
 import {
   DEFAULT_SITE_DESCRIPTION,
-  DEFAULT_SITE_TITLE,
   getSiteUrl,
 } from "./site-url";
 
@@ -64,7 +63,8 @@ export function buildWebsiteSchema(
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: DEFAULT_SITE_TITLE,
+    name: "Andika Portfolio",
+    alternateName: ["Andika Vio Pratama", "andika-portfolio.my.id"],
     url: siteUrl,
     description: DEFAULT_SITE_DESCRIPTION,
     inLanguage: "id",
