@@ -12,6 +12,7 @@ import { sortBlogPosts, type BlogSort } from "@/src/lib/blog-sort";
 import { normalizeBlogSearchText } from "@/src/lib/blog-search";
 import {
   BLOG_CATEGORY_FILTERS,
+  getTopBlogCategory,
   type BlogCategoryFilter,
 } from "@/src/lib/blog-categories";
 
@@ -101,6 +102,11 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
     return counts;
   }, [allPosts]);
 
+  const topCategory = useMemo(
+    () => getTopBlogCategory(categoryCounts),
+    [categoryCounts],
+  );
+
   const matchingPosts = useMemo(() => {
     const query = normalizeBlogSearchText(search);
     return allPosts.filter((post) => {
@@ -136,7 +142,6 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
   const hasMore = visibleCount < remainingPosts;
   const isFiltering =
     search.trim().length > 0 || activeCategory !== "all" || sort !== "newest";
-  const topicCount = Object.keys(categoryCounts).length;
   const latestDate = featuredPosts.length
     ? shortDateFormatter
         .format(new Date(featuredPosts[0].publishedAt))
@@ -197,8 +202,13 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
                 color="text-[#a9362e]"
               />
               <Stat
-                label="TOPIC GROUPS"
-                value={`${String(topicCount).padStart(2, "0")} GROUPS`}
+                label="TOP CATEGORY"
+                value={
+                  topCategory
+                    ? `${topCategory.label} [${String(topCategory.count).padStart(2, "0")}]`
+                    : "N/A"
+                }
+                color={topCategory ? "text-[#a9362e]" : "text-[#8b716e]"}
               />
               <Stat
                 label="LATEST ENTRY"
