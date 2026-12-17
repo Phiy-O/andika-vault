@@ -37,7 +37,7 @@ export function getTopBlogCategory(
     ([aValue, aCount], [bValue, bCount]) =>
       bCount - aCount ||
       rank(aValue) - rank(bValue) ||
-      aValue.localeCompare(bValue),
+      (aValue < bValue ? -1 : aValue > bValue ? 1 : 0),
   )[0];
 
   const label =

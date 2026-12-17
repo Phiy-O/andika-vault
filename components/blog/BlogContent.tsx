@@ -411,7 +411,7 @@ function Stat({
     <div className={`${border} bg-[#fffdf7] p-3.5 shadow-[3px_3px_0_#1b1b1b]`}>
       <p className={`${mono} text-[#8b716e]`}>{label}</p>
       <p
-        className={`font-serif text-2xl font-bold tracking-[-.02em] ${color}`}
+        className={`font-serif text-2xl font-bold tracking-[-.02em] break-words ${color}`}
         style={{ marginTop: "4px", marginBottom: 0 }}
       >
         {value}
