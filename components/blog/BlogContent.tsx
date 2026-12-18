@@ -280,7 +280,11 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
                   value={sort}
                   onChange={(event) => {
                     const nextSort = event.target.value as BlogSort;
-                    if (nextSort === "newest" || nextSort === "oldest") {
+                    if (
+                      nextSort === "newest" ||
+                      nextSort === "oldest" ||
+                      nextSort === "best"
+                    ) {
                       setSort(nextSort);
                       reset();
                     }
@@ -289,9 +293,7 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
                 >
                   <option value="newest">NEWEST</option>
                   <option value="oldest">OLDEST</option>
-                  <option value="best" disabled>
-                    BEST // COMING SOON
-                  </option>
+                  <option value="best">BEST</option>
                 </select>
               </label>
               <div className="relative block w-full sm:w-64 md:max-w-xs">
