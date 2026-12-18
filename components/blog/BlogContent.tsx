@@ -299,7 +299,7 @@ export function BlogContent({
                 >
                   <option value="newest">NEWEST</option>
                   <option value="oldest">OLDEST</option>
-                  <option value="best">BEST // 30D VIEWS</option>
+                  <option value="best">BEST</option>
                 </select>
               </label>
               <div className="relative block w-full sm:w-64 md:max-w-xs">
