@@ -82,7 +82,13 @@ const cardTitleStyle = {
   fontWeight: 600,
 } as const;
 
-export function BlogContent({ posts }: { posts: BlogPost[] }) {
+export function BlogContent({
+  posts,
+  views = {},
+}: {
+  posts: BlogPost[];
+  views?: Record<string, number>;
+}) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<Category>("all");
   const [sort, setSort] = useState<BlogSort>("newest");
@@ -122,8 +128,8 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
   }, [activeCategory, allPosts, search]);
 
   const filteredPosts = useMemo(
-    () => sortBlogPosts(matchingPosts, sort),
-    [matchingPosts, sort],
+    () => sortBlogPosts(matchingPosts, sort, { views }),
+    [matchingPosts, sort, views],
   );
   const featuredPosts = useMemo(
     () => sortBlogPosts(matchingPosts, "newest"),
@@ -293,7 +299,7 @@ export function BlogContent({ posts }: { posts: BlogPost[] }) {
                 >
                   <option value="newest">NEWEST</option>
                   <option value="oldest">OLDEST</option>
-                  <option value="best">BEST</option>
+                  <option value="best">BEST // 30D VIEWS</option>
                 </select>
               </label>
               <div className="relative block w-full sm:w-64 md:max-w-xs">

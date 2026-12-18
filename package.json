@@ -34,7 +34,8 @@
     "test:hero-slider": "tsx scripts/test-hero-slider.ts",
     "test:blog-top-category": "tsx scripts/test-blog-top-category.ts",
     "test:blog-sort": "tsx scripts/test-blog-sort.ts",
-    "test": "pnpm run test:retry && pnpm run test:read-cache && pnpm run test:pillars && pnpm run test:admin-avatar && pnpm run test:admin-profile-settings && pnpm run test:settings-save && pnpm run test:cloudinary-settings && pnpm run test:skill-icon-upload && pnpm run test:timeline && pnpm run test:intro && pnpm run test:headings && pnpm run test:public-design && pnpm run test:background && pnpm run test:navbar-hover && pnpm run test:validation && pnpm run test:guards && pnpm run test:revalidation && pnpm run test:db-pool && pnpm run test:singleton && pnpm run test:batch1 && pnpm run test:batch2 && pnpm run test:batch3 && pnpm run test:security && pnpm run test:login-limit && pnpm run test:hero-slider && pnpm run test:blog-top-category && pnpm run test:blog-sort"
+    "test:blog-views": "tsx scripts/test-blog-views.ts",
+    "test": "pnpm run test:retry && pnpm run test:read-cache && pnpm run test:pillars && pnpm run test:admin-avatar && pnpm run test:admin-profile-settings && pnpm run test:settings-save && pnpm run test:cloudinary-settings && pnpm run test:skill-icon-upload && pnpm run test:timeline && pnpm run test:intro && pnpm run test:headings && pnpm run test:public-design && pnpm run test:background && pnpm run test:navbar-hover && pnpm run test:validation && pnpm run test:guards && pnpm run test:revalidation && pnpm run test:db-pool && pnpm run test:singleton && pnpm run test:batch1 && pnpm run test:batch2 && pnpm run test:batch3 && pnpm run test:security && pnpm run test:login-limit && pnpm run test:hero-slider && pnpm run test:blog-top-category && pnpm run test:blog-sort && pnpm run test:blog-views"
   },
   "dependencies": {
     "@lexical/html": "^0.48.0",

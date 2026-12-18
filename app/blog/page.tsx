@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BlogContent } from "../../components/blog/BlogContent";
 import { PublicShell } from "../../components/layout/PublicShell";
-import { blogPostService } from "@/src/services";
+import { blogPostService, vercelAnalyticsService } from "@/src/services";
 import { DEFAULT_OG_IMAGE } from "@/src/lib/site-url";
 
 export const revalidate = 3600;
@@ -30,11 +30,14 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await blogPostService.getVisible();
+  const [posts, views] = await Promise.all([
+    blogPostService.getVisible(),
+    vercelAnalyticsService.getBlogPostViews(),
+  ]);
 
   return (
     <PublicShell>
-      <BlogContent posts={posts} />
+      <BlogContent posts={posts} views={views} />
     </PublicShell>
   );
 }

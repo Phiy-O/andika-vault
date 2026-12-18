@@ -122,7 +122,7 @@ function emptySummary(
 async function requestAggregate(
   config: AnalyticsConfig,
   window: { since: string; until: string },
-  options: { by?: string; limit?: number } = {}
+  options: { by?: string; limit?: number; revalidate?: number } = {}
 ): Promise<AggregateResponse> {
   const search = new URLSearchParams({
     projectId: config.projectId,
@@ -142,7 +142,9 @@ async function requestAggregate(
         Authorization: `Bearer ${config.token}`,
         "Content-Type": "application/json",
       },
-      cache: "no-store",
+      ...(options.revalidate
+        ? { next: { revalidate: options.revalidate } }
+        : { cache: "no-store" as const }),
     }
   );
 
@@ -225,6 +227,27 @@ function toRows(
     })
     .filter((row) => row.pageviews > 0 || row.visitors > 0)
     .sort((a, b) => b.pageviews - a.pageviews);
+}
+
+export function mapBlogPostViews(
+  rows: AggregateRow[] | undefined,
+): Record<string, number> {
+  const views: Record<string, number> = {};
+
+  for (const row of rows ?? []) {
+    const raw =
+      typeof row.requestPath === "string" ? row.requestPath.trim() : "";
+    if (!raw) continue;
+
+    const path = raw.split(/[?#]/)[0];
+    const match = path.match(/^\/blog\/([^/]+)\/?$/);
+    if (!match) continue;
+
+    const slug = match[1];
+    views[slug] = (views[slug] ?? 0) + toNumber(row.pageviews);
+  }
+
+  return views;
 }
 
 export const vercelAnalyticsService = {
@@ -312,5 +335,23 @@ export const vercelAnalyticsService = {
       browsers: toRows(browsers.data, "browserName"),
       generatedAt: new Date().toISOString(),
     };
+  },
+
+  async getBlogPostViews(): Promise<Record<string, number>> {
+    const config = getConfig();
+    if (!config) return {};
+
+    const { since, until } = getWindow("30d");
+
+    try {
+      const response = await requestAggregate(
+        config,
+        { since, until },
+        { by: "requestPath", limit: 100, revalidate: 3600 }
+      );
+      return mapBlogPostViews(response.data);
+    } catch {
+      return {};
+    }
   },
 };
